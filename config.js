@@ -95,8 +95,18 @@ const CONFIG = {
   // and capital letters). Caption is optional.
   // ---------------------------------------------------------------
   photos: [
-    // Add your photos here once they're in the photos folder, like:
-    // { file: "IMG_4821.jpeg", caption: "Johnson City" },
+    { file: "img_0226.jpg", caption: "Pigeon Forge road trip 🚗" },
+    { file: "img_0574.jpg", caption: "Self-care night 💆" },
+    { file: "img_0230.jpg", caption: "Us ♥" },
+    { file: "img_0405.jpg", caption: "My favorite chef 👩‍🍳" },
+    { file: "img_0358.jpg", caption: "Sweet treats 🍦" },
+    { file: "img_0474.jpg", caption: "Pancake date 🥞" },
+    { file: "img_2187.jpg", caption: "Cuddle buddies" },
+    { file: "img_2791.jpg", caption: "That smile" },
+    { file: "img_0679.jpg", caption: "Pool days ☀️" },
+    { file: "img_0339.jpg", caption: "Summer on the deck" },
+    { file: "img_4828.jpg", caption: "Lazy mornings" },
+    { file: "img_0738.jpg", caption: "I’d follow you anywhere ✨" },
   ],
 
   // ---------------------------------------------------------------
