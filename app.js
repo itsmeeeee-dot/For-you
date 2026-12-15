@@ -3,145 +3,188 @@
   const $ = (id) => document.getElementById(id);
   const C = typeof CONFIG !== "undefined" ? CONFIG : {};
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const her = C.herName || "My Love";
+  const me = C.yourName || "";
 
-  /* ---------- Fill in text ---------- */
-  $("her-name").textContent = C.herName || "My Love";
+  /* ---------- Names ---------- */
+  $("her-name").textContent = her;
   $("welcome-sub").textContent = C.welcomeSubtitle || "";
-  document.title = "For " + (C.herName || "You") + " ♥";
+  $("seal-letter").textContent = her.charAt(0);
+  $("env-letter").textContent = her.charAt(0);
+  $("env-name").textContent = her;
+  $("kitchen-name").textContent = me || "me";
+  $("footer-line").textContent = "made by hand for " + her + (me ? " · with all my love, " + me : "");
+  document.title = "For " + her + " ♥";
 
-  /* ---------- Floating hearts ---------- */
-  const heartChars = ["♥", "❤", "♡", "💕"];
-  function spawnHeart() {
-    const h = document.createElement("span");
-    h.className = "float-heart";
-    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
-    h.style.left = Math.random() * 100 + "vw";
-    h.style.fontSize = 12 + Math.random() * 20 + "px";
-    h.style.setProperty("--s", (0.7 + Math.random() * 0.8).toFixed(2));
-    h.style.setProperty("--o", (0.25 + Math.random() * 0.4).toFixed(2));
-    h.style.setProperty("--dx", (Math.random() * 80 - 40).toFixed(0) + "px");
-    h.style.animationDuration = 9 + Math.random() * 9 + "s";
-    $("hearts").appendChild(h);
-    h.addEventListener("animationend", () => h.remove());
+  /* ---------- Wreath on the cover ---------- */
+  (function buildWreath() {
+    const svg = $("wreath");
+    const cx = 150, cy = 150, R = 118;
+    const leafColors = ["#8c9a76", "#7d8c68", "#a1ae8b", "#6f7f5c"];
+    let delay = 0.5;
+    const add = (el) => { el.setAttribute("class", "lf"); el.style.animationDelay = (delay += 0.018).toFixed(2) + "s"; svg.appendChild(el); };
+    // two vines that meet at the bottom, open at the top
+    const leafPath = "M0 0C3-4.2 10-5.4 17 0 10 5.4 3 4.2 0 0Z";
+    for (let side of [-1, 1]) {
+      const a0 = (90 - side * 168) * Math.PI / 180, a1 = (90 - side * 8) * Math.PI / 180;
+      const stem = document.createElementNS(SVGNS, "path");
+      stem.setAttribute("d", `M${cx + Math.cos(a0) * R} ${cy + Math.sin(a0) * R} A${R} ${R} 0 0 ${side < 0 ? 0 : 1} ${cx + Math.cos(a1) * R} ${cy + Math.sin(a1) * R}`);
+      stem.setAttribute("class", "stem");
+      svg.appendChild(stem);
+      let n = 0;
+      for (let deg = 14; deg <= 170; deg += 6.5) {
+        const a = (90 - side * (180 - deg)) * Math.PI / 180;
+        const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+        // direction the vine travels (from top toward the bottom)
+        const travel = (a * 180 / Math.PI) + (side < 0 ? -90 : 90);
+        const k = n++ % 2 ? 1 : -1; // alternate outside / inside
+        const g = document.createElementNS(SVGNS, "g");
+        const leaf = document.createElementNS(SVGNS, "path");
+        const scale = (0.75 + Math.random() * 0.45) * (deg > 150 ? 0.8 : 1);
+        g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(travel + 180 + k * 42).toFixed(0)}) scale(${scale.toFixed(2)})`);
+        leaf.setAttribute("d", leafPath);
+        leaf.setAttribute("fill", leafColors[Math.floor(Math.random() * leafColors.length)]);
+        svg.appendChild(g);
+        leaf.setAttribute("class", "lf");
+        leaf.style.animationDelay = (delay += 0.018).toFixed(2) + "s";
+        g.appendChild(leaf);
+      }
+    }
+    // flowers clustered at the bottom, a few scattered up the sides
+    const blooms = [
+      ["rose", 90, 34], ["rose", 72, 26], ["rose", 108, 26], ["bud", 58, 18], ["bud", 122, 18],
+      ["daisy", 82, 20], ["forget", 99, 16], ["forget", 40, 15], ["forget", 140, 15],
+      ["bud", 25, 14], ["bud", 155, 14], ["daisy", 205, 16], ["daisy", -25, 16],
+    ];
+    blooms.forEach(([id, deg, size]) => {
+      const a = deg * Math.PI / 180;
+      const u = document.createElementNS(SVGNS, "use");
+      u.setAttribute("href", "#" + id);
+      u.setAttribute("width", size); u.setAttribute("height", size);
+      u.setAttribute("x", (cx + Math.cos(a) * R - size / 2).toFixed(1));
+      u.setAttribute("y", (cy + Math.sin(a) * R - size / 2).toFixed(1));
+      add(u);
+    });
+  })();
+
+  /* ---------- Falling petals (and the odd little heart) ---------- */
+  const petalColors = [["#ecc9c4", "#d9a3a1"], ["#f3dcd6", "#e2b4ae"], ["#e7c3bf", "#c98c8c"], ["#f4e7cf", "#e3cfa6"]];
+  let live = 0;
+  function spawnPetal() {
+    if (live > 12 || document.hidden) return;
+    live++;
+    const p = document.createElement("div");
+    p.className = "petal";
+    const inner = document.createElement("span");
+    const size = 10 + Math.random() * 12;
+    const isHeart = Math.random() < 0.18;
+    const [c1, c2] = petalColors[Math.floor(Math.random() * petalColors.length)];
+    const gid = "pg" + Math.random().toString(36).slice(2, 8);
+    inner.innerHTML = isHeart
+      ? `<svg width="${size * 0.8}" height="${size * 0.75}" viewBox="0 0 32 30"><path fill="#c98c8c" fill-opacity=".75" d="M16 28C7 21.5 2 16.6 2 10.4 2 6 5.4 2.6 9.6 2.6c2.8 0 5 1.5 6.4 3.8 1.4-2.3 3.6-3.8 6.4-3.8C26.6 2.6 30 6 30 10.4 30 16.6 25 21.5 16 28z"/></svg>`
+      : `<svg width="${size}" height="${size * 1.25}" viewBox="0 0 20 25"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="M10 1C15 5 19 11 17 17c-1.5 4.5-5 7-7 7s-5.5-2.5-7-7C1 11 5 5 10 1z" fill="url(#${gid})" opacity=".9"/><path d="M10 4c.5 6 .3 12-.5 18" stroke="${c2}" stroke-width=".6" fill="none" opacity=".6"/></svg>`;
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = 11 + Math.random() * 9 + "s";
+    inner.style.setProperty("--sw", 18 + Math.random() * 30 + "px");
+    inner.style.setProperty("--r0", -40 + Math.random() * 40 + "deg");
+    inner.style.setProperty("--r1", 20 + Math.random() * 120 + "deg");
+    inner.style.animationDuration = 2.4 + Math.random() * 2.2 + "s";
+    p.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+    p.appendChild(inner);
+    $("petals").appendChild(p);
+    p.addEventListener("animationend", (e) => { if (e.target === p) { p.remove(); live--; } });
   }
   if (!reduceMotion) {
-    for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 400);
-    setInterval(spawnHeart, 1100);
+    for (let i = 0; i < 5; i++) setTimeout(spawnPetal, 300 + i * 700);
+    setInterval(spawnPetal, 1500);
   }
 
-  /* ---------- Welcome / open ---------- */
+  /* ---------- Open the cover ---------- */
   $("open-btn").addEventListener("click", () => {
-    $("welcome").classList.add("gone");
-    document.body.classList.remove("locked");
-    burst(window.innerWidth / 2, window.innerHeight / 2, 16);
-    window.scrollTo(0, 0);
+    $("open-btn").classList.add("cracked");
+    setTimeout(() => {
+      $("welcome").classList.add("gone");
+      document.body.classList.remove("locked");
+      window.scrollTo(0, 0);
+      for (let i = 0; i < 8; i++) setTimeout(spawnPetal, i * 120);
+    }, 450);
+    setTimeout(showInstall, 5000);
   });
 
-  /* ---------- Heart burst effect ---------- */
-  function burst(x, y, n) {
-    if (reduceMotion) return;
-    for (let i = 0; i < n; i++) {
-      const b = document.createElement("span");
-      b.className = "burst";
-      b.textContent = "♥";
-      const ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
-      const dist = 60 + Math.random() * 70;
-      b.style.left = x + "px";
-      b.style.top = y + "px";
-      b.style.fontSize = 12 + Math.random() * 14 + "px";
-      b.style.setProperty("--bx", Math.cos(ang) * dist + "px");
-      b.style.setProperty("--by", Math.sin(ang) * dist + "px");
-      document.body.appendChild(b);
-      b.addEventListener("animationend", () => b.remove());
-    }
-  }
-
-  /* ---------- Days together counter ---------- */
-  const start = parseDate(C.startDate);
-  function parseDate(s) {
+  /* ---------- Days together ---------- */
+  const start = (function (s) {
     const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec((s || "").trim());
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
-  }
+  })(C.startDate);
   $("since-line").textContent = C.startLabel ||
     "since " + start.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
   function tick() {
-    const ms = Math.max(0, Date.now() - start.getTime());
-    const totalSec = Math.floor(ms / 1000);
-    $("days").textContent = Math.floor(totalSec / 86400).toLocaleString();
-    $("hours").textContent = Math.floor((totalSec % 86400) / 3600);
-    $("minutes").textContent = Math.floor((totalSec % 3600) / 60);
-    $("seconds").textContent = totalSec % 60;
+    const s = Math.floor(Math.max(0, Date.now() - start.getTime()) / 1000);
+    $("days").textContent = Math.floor(s / 86400).toLocaleString();
+    $("hours").textContent = Math.floor((s % 86400) / 3600);
+    $("minutes").textContent = Math.floor((s % 3600) / 60);
+    $("seconds").textContent = s % 60;
   }
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- Reasons ---------- */
+  /* ---------- Reasons (recipe cards) ---------- */
   const reasons = (C.reasons || []).filter(Boolean);
-  let order = [];
-  let shown = 0;
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-  $("reason-heart").addEventListener("click", (e) => {
-    if (!reasons.length) return;
-    if (!order.length) order = shuffle(reasons.map((_, i) => i));
+  const total = reasons.length;
+  let order = [], shown = 0, busy = false;
+  const card = $("recipe"), rText = $("reason-text");
+  rText.textContent = total + " little reasons, written down for you. Tap the heart to draw the first.";
+  rText.classList.add("intro");
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  $("reason-heart").addEventListener("click", () => {
+    if (!total || busy) return;
+    busy = true;
+    if (!order.length) { order = shuffle(reasons.map((_, i) => i)); shown = 0; }
     const idx = order.shift();
-    shown = shown >= reasons.length ? 1 : shown + 1;
-    const t = $("reason-text");
-    t.classList.add("fade");
+    shown++;
+    card.classList.add("out");
     setTimeout(() => {
-      t.textContent = reasons[idx];
-      t.classList.remove("fade");
-    }, 300);
-    $("reason-count").textContent =
-      shown === reasons.length && !order.length
-        ? "reason " + shown + " of " + reasons.length + " · tap to start again"
-        : "reason " + shown + " of " + reasons.length;
-    const btn = e.currentTarget;
-    btn.classList.remove("pop");
-    void btn.offsetWidth;
-    btn.classList.add("pop");
-    const r = btn.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2, 10);
+      rText.classList.remove("intro");
+      rText.textContent = reasons[idx];
+      $("reason-no").textContent = "No. " + shown;
+      card.classList.remove("out");
+      card.classList.add("pre");
+      void card.offsetWidth;
+      card.classList.remove("pre");
+      $("reason-count").textContent = shown === total ? "all " + total + " · tap to start again" : shown + " of " + total;
+      setTimeout(() => (busy = false), 450);
+    }, reduceMotion ? 0 : 420);
   });
 
   /* ---------- Timeline ---------- */
-  const tl = $("timeline");
-  (C.timeline || []).forEach((item) => {
+  const motifs = ["sprig", "rose", "daisy", "forget", "bud"];
+  (C.timeline || []).forEach((item, i) => {
     const li = document.createElement("li");
     li.className = "reveal";
-    li.innerHTML =
-      '<div class="tl-dot"></div><div class="tl-card"><div class="tl-date"></div><div class="tl-title"></div><p class="tl-text"></p></div>';
-    li.querySelector(".tl-dot").textContent = item.emoji || "♥";
+    li.innerHTML = `<div class="tl-node"><svg><use href="#${motifs[i % motifs.length]}"/></svg></div>
+      <div class="tl-card"><div class="tl-date"></div><div class="tl-title"></div><p class="tl-text"></p></div>`;
     li.querySelector(".tl-date").textContent = item.date || "";
     li.querySelector(".tl-title").textContent = item.title || "";
     li.querySelector(".tl-text").textContent = item.text || "";
-    tl.appendChild(li);
+    $("timeline").appendChild(li);
   });
 
   /* ---------- Gallery ---------- */
   const photos = C.photos || [];
   const gallery = $("gallery");
   photos.forEach((p, i) => {
-    const btn = document.createElement("button");
-    btn.className = "photo reveal";
-    btn.setAttribute("aria-label", p.caption || "Photo " + (i + 1));
-    const img = document.createElement("img");
-    img.loading = "lazy";
+    const fig = document.createElement("button");
+    fig.className = "photo reveal";
+    fig.setAttribute("aria-label", p.caption || "Photo " + (i + 1));
+    fig.innerHTML = `<span class="ph"><img loading="lazy" alt=""></span><figcaption></figcaption>`;
+    const img = fig.querySelector("img");
     img.alt = p.caption || "";
     img.src = "photos/" + p.file;
-    img.onerror = () => {
-      btn.classList.add("missing");
-      btn.disabled = true;
-      btn.appendChild(document.createTextNode("Add photos/" + p.file));
-    };
-    btn.appendChild(img);
-    btn.addEventListener("click", () => openLightbox(i));
-    gallery.appendChild(btn);
+    img.onerror = () => { fig.classList.add("missing"); fig.disabled = true; fig.querySelector(".ph").append("Add photos/" + p.file); };
+    fig.querySelector("figcaption").textContent = p.caption || "";
+    fig.addEventListener("click", () => openLightbox(i));
+    gallery.appendChild(fig);
   });
   if (!photos.length) $("gallery-section").hidden = true;
 
@@ -153,6 +196,8 @@
     $("lb-img").alt = photos[i].caption || "";
     $("lb-cap").textContent = photos[i].caption || "";
     lb.hidden = false;
+    const f = lb.querySelector(".lb-frame");
+    f.style.animation = "none"; void f.offsetWidth; f.style.animation = "";
   }
   function step(d) {
     for (let k = 1; k <= photos.length; k++) {
@@ -170,7 +215,6 @@
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
   });
-  // swipe on phones
   let sx = null;
   lb.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
   lb.addEventListener("touchend", (e) => {
@@ -182,25 +226,41 @@
 
   /* ---------- Letter ---------- */
   $("letter-greeting").textContent = C.letterGreeting || "";
-  const body = $("letter-body");
   (C.letter || []).forEach((para) => {
     const p = document.createElement("p");
     p.textContent = para;
-    body.appendChild(p);
+    $("letter-body").appendChild(p);
   });
   $("letter-closing").textContent = C.letterClosing || "";
-  $("letter-sign").textContent = C.yourName || "";
+  $("letter-sign").textContent = me;
+
+  // deckled (hand-torn) paper edges
+  function deckle() {
+    const el = $("letter");
+    const w = el.offsetWidth, h = el.offsetHeight;
+    if (!w) return;
+    const pts = [], j = () => (Math.random() * 3.2).toFixed(1);
+    for (let x = 0; x <= w; x += 7) pts.push(`${x}px ${j()}px`);
+    for (let y = 0; y <= h; y += 9) pts.push(`calc(100% - ${j()}px) ${y}px`);
+    for (let x = w; x >= 0; x -= 7) pts.push(`${x}px calc(100% - ${j()}px)`);
+    for (let y = h; y >= 0; y -= 9) pts.push(`${j()}px ${y}px`);
+    el.style.clipPath = `polygon(${pts.join(",")})`;
+  }
+  window.addEventListener("resize", () => { if (!$("letter-wrap").hidden) deckle(); });
 
   function openLetter() {
     const env = $("envelope");
-    if (env.classList.contains("open")) return;
-    env.classList.add("open");
+    if (env.classList.contains("opening")) return;
+    env.classList.add("opening");
+    $("env-hint").style.opacity = 0;
+    setTimeout(() => env.classList.add("gone"), 1100);
     setTimeout(() => {
       env.hidden = true;
-      $("letter").hidden = false;
-      const r = $("letter").getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + 40, 14);
-    }, 1000);
+      $("env-hint").hidden = true;
+      $("letter-wrap").hidden = false;
+      deckle();
+      for (let i = 0; i < 10; i++) setTimeout(spawnPetal, i * 150);
+    }, 1700);
   }
   $("envelope").addEventListener("click", openLetter);
   $("envelope").addEventListener("keydown", (e) => {
@@ -223,13 +283,13 @@
     if (standalone || localStorage.getItem("installDismissed")) return;
     if (isIOS) {
       $("install-steps").innerHTML = inSafari
-        ? "Tap " + shareIcon + " below, then <b>Add to Home Screen</b>."
-        : "Open this link in <b>Safari</b>, tap " + shareIcon + ", then <b>Add to Home Screen</b>.";
+        ? "Tap " + shareIcon + " below, then <i>Add to Home Screen</i>."
+        : "Open this in <i>Safari</i>, tap " + shareIcon + ", then <i>Add to Home Screen</i>.";
     } else if (deferredPrompt) {
       $("install-steps").textContent = "Add me to your home screen.";
       $("install-btn").hidden = false;
     } else {
-      $("install-steps").innerHTML = "Tap your browser’s <b>⋮</b> menu, then <b>Add to Home screen</b>.";
+      $("install-steps").innerHTML = "Tap your browser’s <i>⋮</i> menu, then <i>Add to Home screen</i>.";
     }
     install.hidden = false;
   }
@@ -245,16 +305,15 @@
     install.hidden = true;
     localStorage.setItem("installDismissed", "1");
   });
-  $("open-btn").addEventListener("click", () => setTimeout(showInstall, 4000));
 
-  /* ---------- Fade sections in on scroll ---------- */
-  document.querySelectorAll(".section > h2, .section > p, .reason-card, .big-number, .ticker, .envelope")
+  /* ---------- Reveal on scroll ---------- */
+  document.querySelectorAll(".sec-head, .hoop-wrap, .since, .ticker, .recipe-stack, .stitch-btn, .envelope")
     .forEach((el) => el.classList.add("reveal"));
   const io = new IntersectionObserver(
     (entries) => entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
     }),
-    { threshold: 0.15 }
+    { threshold: 0.12 }
   );
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 })();

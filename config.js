@@ -58,38 +58,32 @@ const CONFIG = {
     {
       date: "The very beginning",
       title: "I saw you on Instagram",
-      text: "“Dang, she looks good. I need to hit her up.” Best decision I ever made.",
-      emoji: "📱",
+      text: "“Dang, she looks good. I need to hit her up.” The best decision I ever made.",
     },
     {
       date: "May 2024",
       title: "Where it all started",
-      text: "We started hanging out — and I haven’t wanted to stop since.",
-      emoji: "✨",
+      text: "We started hanging out, and I haven’t wanted to stop since.",
     },
     {
       date: "My birthday",
       title: "Cake and a candle",
-      text: "You brought me birthday cake with a candle — and that’s when I knew I was falling in love with you.",
-      emoji: "🎂",
+      text: "You brought me birthday cake with a candle, and that’s when I knew I was falling in love with you.",
     },
     {
       date: "Always",
       title: "Baskin-Robbins runs",
       text: "Our milkshake dates. I’d drive anywhere for one with you.",
-      emoji: "🍦",
     },
     {
       date: "Recently",
       title: "Johnson City",
       text: "Such a blast with you and your family. I loved every minute.",
-      emoji: "🚗",
     },
     {
       date: "Today",
       title: "Still falling for you",
       text: "And every day after this one, too.",
-      emoji: "💞",
     },
   ],
 
@@ -99,18 +93,18 @@ const CONFIG = {
   // and capital letters). Caption is optional.
   // ---------------------------------------------------------------
   photos: [
-    { file: "img_0226.jpg", caption: "Pigeon Forge road trip 🚗" },
-    { file: "img_0574.jpg", caption: "Self-care night 💆" },
-    { file: "img_0230.jpg", caption: "Us ♥" },
-    { file: "img_0405.jpg", caption: "My favorite chef 👩‍🍳" },
-    { file: "img_0358.jpg", caption: "Sweet treats 🍦" },
-    { file: "img_0474.jpg", caption: "Pancake date 🥞" },
+    { file: "img_0226.jpg", caption: "Pigeon Forge road trip" },
+    { file: "img_0574.jpg", caption: "Self-care night" },
+    { file: "img_0230.jpg", caption: "Just us" },
+    { file: "img_0405.jpg", caption: "My favorite chef" },
+    { file: "img_0358.jpg", caption: "Sweet treats" },
+    { file: "img_0474.jpg", caption: "Pancake date" },
     { file: "img_2187.jpg", caption: "Cuddle buddies" },
     { file: "img_2791.jpg", caption: "That smile" },
-    { file: "img_0679.jpg", caption: "Pool days ☀️" },
+    { file: "img_0679.jpg", caption: "Pool days" },
     { file: "img_0339.jpg", caption: "Summer on the deck" },
     { file: "img_4828.jpg", caption: "Lazy mornings" },
-    { file: "img_0738.jpg", caption: "I’d follow you anywhere ✨" },
+    { file: "img_0738.jpg", caption: "I’d follow you anywhere" },
   ],
 
   // ---------------------------------------------------------------

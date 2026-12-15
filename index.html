@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>For You ♥</title>
-  <meta name="theme-color" content="#fbeff1" />
+  <meta name="theme-color" content="#f4ede0" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -14,89 +14,211 @@
   <meta name="apple-mobile-web-app-title" content="Lani ♥" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Homemade+Apple&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
 
-  <!-- Floating hearts layer -->
-  <div id="hearts" aria-hidden="true"></div>
+  <!-- Botanical drawings used throughout -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="rose" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="13" fill="#d9a3a1"/>
+        <circle cx="20" cy="20" r="9.5" fill="#cf8f8f"/>
+        <path d="M20 12.5c4.6 0 7.4 3.4 6.6 7-.8 3.6-5.4 5.4-8.2 3-2.6-2.2-1-6 2-5.6 2 .3 2.6 2.4 1.2 3.4" fill="none" stroke="#9c4c52" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M11 19.5c.4 6 4.6 9.6 10 9.4M29.4 17c.6 2 .4 4-.6 6" fill="none" stroke="#9c4c52" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+      </symbol>
+      <symbol id="bud" viewBox="0 0 20 20">
+        <path d="M10 3c3.5 2 4.6 6 3 9-1 2-5 2-6 0-1.6-3-.5-7 3-9z" fill="#e0aeb0"/>
+        <path d="M10 5.5c1.4 1.6 1.8 3.6 1.2 5.6" fill="none" stroke="#a9585d" stroke-width="1" stroke-linecap="round"/>
+        <path d="M7 12.5c1 2 5 2 6 0l-1 3.5c-1.2 1-2.8 1-4 0z" fill="#8c9a76"/>
+      </symbol>
+      <symbol id="sprig" viewBox="0 0 60 60">
+        <path d="M8 54C22 42 34 28 52 8" fill="none" stroke="#6f7f5c" stroke-width="1.6" stroke-linecap="round"/>
+        <g fill="#8c9a76">
+          <ellipse cx="18" cy="40" rx="7" ry="3" transform="rotate(-70 18 40)"/>
+          <ellipse cx="25" cy="44" rx="7" ry="3" transform="rotate(10 25 44)"/>
+          <ellipse cx="28" cy="27" rx="7" ry="3" transform="rotate(-75 28 27)"/>
+          <ellipse cx="35" cy="32" rx="7" ry="3" transform="rotate(5 35 32)"/>
+          <ellipse cx="39" cy="15" rx="6.5" ry="2.8" transform="rotate(-80 39 15)"/>
+          <ellipse cx="45" cy="20" rx="6.5" ry="2.8" transform="rotate(0 45 20)"/>
+        </g>
+      </symbol>
+      <symbol id="daisy" viewBox="0 0 40 40">
+        <g fill="#fbf6ea" stroke="#d8ccb4" stroke-width=".6">
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5"/>
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5" transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5" transform="rotate(90 20 20)"/>
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5" transform="rotate(135 20 20)"/>
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5" transform="rotate(180 20 20)"/>
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5" transform="rotate(225 20 20)"/>
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5" transform="rotate(270 20 20)"/>
+          <ellipse cx="20" cy="9" rx="3.4" ry="7.5" transform="rotate(315 20 20)"/>
+        </g>
+        <circle cx="20" cy="20" r="5" fill="#e6c36f"/>
+        <circle cx="20" cy="20" r="5" fill="none" stroke="#c49a45" stroke-width=".8" stroke-dasharray="1 1.4"/>
+      </symbol>
+      <symbol id="forget" viewBox="0 0 30 30">
+        <g fill="#a9bcd0">
+          <circle cx="15" cy="8.5" r="5"/><circle cx="21.2" cy="13" r="5"/><circle cx="18.8" cy="20.2" r="5"/>
+          <circle cx="11.2" cy="20.2" r="5"/><circle cx="8.8" cy="13" r="5"/>
+        </g>
+        <circle cx="15" cy="15" r="3" fill="#f1dc93"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 32 30">
+        <path d="M16 28C7 21.5 2 16.6 2 10.4 2 6 5.4 2.6 9.6 2.6c2.8 0 5 1.5 6.4 3.8 1.4-2.3 3.6-3.8 6.4-3.8C26.6 2.6 30 6 30 10.4 30 16.6 25 21.5 16 28z"/>
+      </symbol>
+      <symbol id="flourish" viewBox="0 0 220 24">
+        <path d="M4 12h70c10 0 14-8 22-8 6 0 8 5 4 7-3 1.5-6-1-4-3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M216 12h-70c-10 0-14-8-22-8-6 0-8 5-4 7 3 1.5 6-1 4-3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M110 19c-5.5-4-8.5-7-8.5-10.5 0-2.4 1.9-4.2 4.2-4.2 1.9 0 3.4 1 4.3 2.6.9-1.6 2.4-2.6 4.3-2.6 2.3 0 4.2 1.8 4.2 4.2 0 3.5-3 6.5-8.5 10.5z" fill="currentColor"/>
+      </symbol>
+      <symbol id="seal" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#b8545d"/>
+            <stop offset=".55" stop-color="#8e3640"/>
+            <stop offset="1" stop-color="#6a222b"/>
+          </radialGradient>
+        </defs>
+        <path d="M50 3c7 0 9 4 15 5s10-1 14 4 1 9 4 14 8 6 8 13-5 8-5 14 4 10 0 15-9 3-13 7-3 10-9 12-9-3-16-3-10 5-16 2-4-9-9-12-11 0-14-5 2-10 0-15S4 61 4 54s6-8 7-14-4-9 0-14 9-2 13-6 4-9 10-12 9 0 16-5z" fill="url(#wax)"/>
+        <circle cx="50" cy="51" r="31" fill="none" stroke="#5c1c24" stroke-width="2" opacity=".55"/>
+        <circle cx="50" cy="51" r="27" fill="none" stroke="#c9707a" stroke-width="1" opacity=".5"/>
+        <ellipse cx="38" cy="30" rx="14" ry="6" fill="#fff" opacity=".12" transform="rotate(-25 38 30)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Falling petals -->
+  <div id="petals" aria-hidden="true"></div>
 
   <!-- ============ WELCOME ============ -->
   <section id="welcome">
-    <div class="welcome-inner">
-      <p class="eyebrow">for</p>
-      <h1 id="her-name" class="script"></h1>
-      <p id="welcome-sub" class="subtitle"></p>
-      <button id="open-btn" class="open-btn" aria-label="Tap to open">
-        <span class="open-heart">♥</span>
-        <span class="open-label">tap to open</span>
-      </button>
+    <div class="cover">
+      <div class="cover-frame">
+        <p class="cover-kicker">for my dearest</p>
+        <div class="wreath-wrap">
+          <svg id="wreath" class="wreath" viewBox="0 0 300 300" aria-hidden="true"></svg>
+          <h1 id="her-name" class="cover-name"></h1>
+        </div>
+        <p id="welcome-sub" class="cover-sub"></p>
+        <button id="open-btn" class="seal-btn" aria-label="Open">
+          <svg class="seal-svg" viewBox="0 0 100 100"><use href="#seal"/><text x="50" y="63" text-anchor="middle" class="seal-letter" id="seal-letter">L</text></svg>
+        </button>
+        <p class="cover-hint">tap the seal to open</p>
+      </div>
     </div>
   </section>
 
   <main id="content">
 
-    <!-- ============ DAYS TOGETHER ============ -->
+    <!-- ============ I. DAYS TOGETHER ============ -->
     <section class="section" id="counter">
-      <h2 class="script">Our time together</h2>
-      <p class="muted" id="since-line"></p>
-      <div class="big-number" id="days">0</div>
-      <p class="big-label">days of loving you</p>
-      <div class="ticker">
-        <div><span id="hours">0</span><small>hours</small></div>
-        <div><span id="minutes">0</span><small>minutes</small></div>
-        <div><span id="seconds">0</span><small>seconds</small></div>
+      <header class="sec-head">
+        <p class="chapter">Chapter&nbsp;I</p>
+        <h2>Our time together</h2>
+        <svg class="flourish"><use href="#flourish"/></svg>
+      </header>
+      <div class="hoop-wrap">
+        <div class="hoop">
+          <span class="hoop-clasp"></span>
+          <div class="hoop-fabric">
+            <svg class="hoop-flower hf1"><use href="#rose"/></svg>
+            <svg class="hoop-flower hf2"><use href="#sprig"/></svg>
+            <svg class="hoop-flower hf3"><use href="#bud"/></svg>
+            <svg class="hoop-flower hf4"><use href="#forget"/></svg>
+            <div class="hoop-number" id="days">0</div>
+            <div class="hoop-label">days of loving you</div>
+          </div>
+        </div>
       </div>
+      <p class="since" id="since-line"></p>
+      <p class="ticker">and <span id="hours">0</span> hours, <span id="minutes">0</span> minutes, <span id="seconds">0</span> seconds</p>
     </section>
 
-    <!-- ============ REASONS ============ -->
+    <!-- ============ II. REASONS ============ -->
     <section class="section" id="reasons">
-      <h2 class="script">Reasons I love you</h2>
-      <p class="muted">tap the heart</p>
-      <button id="reason-heart" class="reason-heart" aria-label="Show a reason">♥</button>
-      <div class="reason-card">
-        <p id="reason-text" class="reason-text">There are so many… tap to see one.</p>
-        <p id="reason-count" class="reason-count"></p>
+      <header class="sec-head">
+        <p class="chapter">Chapter&nbsp;II</p>
+        <h2>Reasons I love you</h2>
+        <svg class="flourish"><use href="#flourish"/></svg>
+      </header>
+      <div class="recipe-stack">
+        <div class="recipe ghost g1"></div>
+        <div class="recipe ghost g2"></div>
+        <article class="recipe" id="recipe">
+          <div class="recipe-top">
+            <span class="recipe-from">From the kitchen of <span id="kitchen-name"></span></span>
+            <span class="recipe-no" id="reason-no">No. —</span>
+          </div>
+          <p id="reason-text" class="reason-text"></p>
+          <svg class="recipe-sprig"><use href="#sprig"/></svg>
+        </article>
       </div>
+      <button id="reason-heart" class="stitch-btn" aria-label="Draw another reason">
+        <svg><use href="#heart"/></svg>
+      </button>
+      <p class="reason-count" id="reason-count">tap the heart</p>
     </section>
 
-    <!-- ============ TIMELINE ============ -->
+    <!-- ============ III. TIMELINE ============ -->
     <section class="section" id="story">
-      <h2 class="script">Our story</h2>
+      <header class="sec-head">
+        <p class="chapter">Chapter&nbsp;III</p>
+        <h2>Our story</h2>
+        <svg class="flourish"><use href="#flourish"/></svg>
+      </header>
       <ol id="timeline" class="timeline"></ol>
     </section>
 
-    <!-- ============ GALLERY ============ -->
+    <!-- ============ IV. GALLERY ============ -->
     <section class="section" id="gallery-section">
-      <h2 class="script">Us</h2>
+      <header class="sec-head">
+        <p class="chapter">Chapter&nbsp;IV</p>
+        <h2>Keepsakes</h2>
+        <svg class="flourish"><use href="#flourish"/></svg>
+      </header>
       <div id="gallery" class="gallery"></div>
     </section>
 
-    <!-- ============ LETTER ============ -->
+    <!-- ============ V. LETTER ============ -->
     <section class="section" id="letter-section">
-      <h2 class="script">A letter for you</h2>
+      <header class="sec-head">
+        <p class="chapter">Chapter&nbsp;V</p>
+        <h2>A letter for you</h2>
+        <svg class="flourish"><use href="#flourish"/></svg>
+      </header>
       <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="env-back"></div>
+        <div class="env-pocket"></div>
         <div class="env-flap"></div>
-        <div class="env-seal">♥</div>
-        <p class="env-hint">tap to open</p>
+        <div class="env-to">for <span id="env-name"></span></div>
+        <svg class="env-seal" viewBox="0 0 100 100"><use href="#seal"/><text x="50" y="63" text-anchor="middle" class="seal-letter" id="env-letter">L</text></svg>
       </div>
-      <article id="letter" class="letter" hidden>
-        <p id="letter-greeting" class="letter-greeting script"></p>
-        <div id="letter-body"></div>
-        <p id="letter-closing" class="letter-closing"></p>
-        <p id="letter-sign" class="letter-sign script"></p>
-      </article>
+      <p class="env-hint" id="env-hint">tap to break the seal</p>
+      <div class="letter-wrap" id="letter-wrap" hidden>
+        <article id="letter" class="letter">
+          <svg class="letter-flower lf1"><use href="#sprig"/></svg>
+          <svg class="letter-flower lf2"><use href="#rose"/></svg>
+          <p id="letter-greeting" class="letter-greeting"></p>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-closing" class="letter-closing"></p>
+          <p id="letter-sign" class="letter-sign"></p>
+        </article>
+      </div>
     </section>
 
-    <footer class="footer">made with ♥, just for you</footer>
+    <footer class="footer">
+      <svg class="flourish"><use href="#flourish"/></svg>
+      <p id="footer-line"></p>
+    </footer>
   </main>
 
   <!-- Photo viewer -->
   <div id="lightbox" class="lightbox" hidden>
     <button class="lb-close" aria-label="Close">×</button>
     <button class="lb-prev" aria-label="Previous">‹</button>
-    <figure>
+    <figure class="lb-frame">
       <img id="lb-img" alt="" />
       <figcaption id="lb-cap"></figcaption>
     </figure>
@@ -107,7 +229,7 @@
   <div id="install" class="install" hidden>
     <img src="icons/apple-touch-icon.png" alt="" class="install-icon" />
     <div class="install-text">
-      <strong>Keep me on your phone ♥</strong>
+      <strong>Keep me close</strong>
       <span id="install-steps"></span>
     </div>
     <button id="install-btn" class="install-btn" hidden>Add</button>
