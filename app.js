@@ -175,18 +175,14 @@
     setTimeout(() => (busy = false), reduceMotion ? 0 : 900);
   });
 
-  /* ---------- Timeline ---------- */
-  const motifs = ["sprig", "rose", "daisy", "forget", "bud"];
-  (C.timeline || []).forEach((item, i) => {
-    const li = document.createElement("li");
-    li.className = "reveal";
-    li.innerHTML = `<div class="tl-node"><svg><use href="#${motifs[i % motifs.length]}"/></svg></div>
-      <div class="tl-card"><div class="tl-date"></div><div class="tl-title"></div><p class="tl-text"></p></div>`;
-    li.querySelector(".tl-date").textContent = item.date || "";
-    li.querySelector(".tl-title").textContent = item.title || "";
-    li.querySelector(".tl-text").textContent = item.text || "";
-    $("timeline").appendChild(li);
-  });
+  /* ---------- You & me: little animated scene ---------- */
+  $("scene-sub").textContent = "you & me · " + (C.startLabel || "").replace(/^since\s*/i, "since ");
+  function playScene() {
+    const f = $("scene");
+    f.classList.remove("play"); void f.getBoundingClientRect(); f.classList.add("play");
+    $("us").classList.add("shown");
+  }
+  $("scene").addEventListener("click", playScene);
 
   /* ---------- Gallery: photos lift off the page when tapped ---------- */
   const photos = C.photos || [];
@@ -385,11 +381,12 @@
       const el = en.target;
       el.classList.add("in");
       if (el.classList.contains("hoop-wrap")) setTimeout(countUp, 500);
-      if (el.id === "timeline") el.classList.add("drawn");
+      if (el.id === "scene") playScene();
       io.unobserve(el);
     }),
     { threshold: 0.18 }
   );
   $$(".reveal").forEach((el) => io.observe(el));
-  io.observe($("timeline"));
+  const sceneIO = new IntersectionObserver((en) => { if (en[0].isIntersecting) { playScene(); sceneIO.disconnect(); } }, { threshold: 0.55 });
+  sceneIO.observe($("scene"));
 })();

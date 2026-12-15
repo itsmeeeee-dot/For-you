@@ -52,7 +52,7 @@ const CONFIG = {
   ],
 
   // ---------------------------------------------------------------
-  // OUR STORY — timeline. "date" can be any text you like.
+  // OUR STORY — timeline (not shown in the app right now; kept here in case you want it back). "date" can be any text you like.
   // ---------------------------------------------------------------
   timeline: [
     {
