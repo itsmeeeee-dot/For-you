@@ -52,10 +52,22 @@ const CONFIG = {
   // ---------------------------------------------------------------
   timeline: [
     {
+      date: "The very beginning",
+      title: "I saw you on Instagram",
+      text: "“Dang, she looks good. I need to hit her up.” Best decision I ever made.",
+      emoji: "📱",
+    },
+    {
       date: "May 2026",
       title: "Where it all started",
       text: "We started hanging out — and I haven’t wanted to stop since.",
       emoji: "✨",
+    },
+    {
+      date: "My birthday",
+      title: "Cake and a candle",
+      text: "You brought me birthday cake with a candle — and that’s when I knew I was falling in love with you.",
+      emoji: "🎂",
     },
     {
       date: "Always",
