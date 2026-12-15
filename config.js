@@ -88,6 +88,20 @@ const CONFIG = {
   ],
 
   // ---------------------------------------------------------------
+  // THE FILM (Chapter III) — photos from the "photos" folder, in order.
+  // "focus" keeps faces in frame (left-right%, top-bottom%).
+  // ---------------------------------------------------------------
+  film: [
+    { file: "img_0226.jpg", focus: "50% 28%", caption: "Pigeon Forge" },
+    { file: "img_0230.jpg", focus: "50% 72%", caption: "Just us" },
+    { file: "img_0574.jpg", focus: "55% 32%", caption: "Self-care nights" },
+    { file: "img_0358.jpg", focus: "50% 40%", caption: "That smile" },
+    { file: "img_4828.jpg", focus: "50% 45%", caption: "Lazy mornings" },
+    { file: "img_2791.jpg", focus: "60% 40%", caption: "Summer nights" },
+    { file: "img_0738.jpg", focus: "50% 45%", caption: "Anywhere with you" },
+  ],
+
+  // ---------------------------------------------------------------
   // PHOTOS — put your image files in the "photos" folder, then list
   // them here. The file name must match EXACTLY (including .jpg/.png
   // and capital letters). Caption is optional.

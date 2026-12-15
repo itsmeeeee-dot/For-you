@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Homemade+Apple&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body class="locked">
 
@@ -176,97 +176,19 @@
     <section class="section" id="us">
       <header class="sec-head">
         <p class="chapter">Chapter&nbsp;III</p>
-        <h2>You &amp; me</h2>
+        <h2>Us</h2>
         <svg class="flourish"><use href="#flourish"/></svg>
       </header>
-      <button class="scene-frame" id="scene" aria-label="Watch again">
-        <svg class="scene" viewBox="36 60 288 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f1e2cc"/><stop offset=".55" stop-color="#f3d2b8"/><stop offset="1" stop-color="#f0b9a0"/>
-            </linearGradient>
-            <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#6f6584"/><stop offset=".5" stop-color="#b98a9b"/><stop offset="1" stop-color="#eaa08c"/>
-            </linearGradient>
-            <radialGradient id="sunGlow"><stop offset="0" stop-color="#fbe3a1" stop-opacity=".9"/><stop offset="1" stop-color="#fbe3a1" stop-opacity="0"/></radialGradient>
-            <radialGradient id="glow"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></radialGradient>
-            <pattern id="gingham" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
-              <rect width="10" height="10" fill="#f6ede0"/><rect width="5" height="10" fill="#c9767d" opacity=".55"/><rect width="10" height="5" fill="#c9767d" opacity=".55"/>
-            </pattern>
-          </defs>
-          <!-- sky -->
-          <rect width="360" height="300" fill="url(#skyDay)"/>
-          <rect class="dusk" width="360" height="300" fill="url(#skyDusk)"/>
-          <g class="stars" fill="#fff8e6" transform="translate(0 56)">
-            <circle cx="40" cy="40" r="1.3"/><circle cx="96" cy="22" r="1"/><circle cx="150" cy="48" r="1.4"/><circle cx="214" cy="26" r="1.1"/>
-            <circle cx="300" cy="44" r="1.4"/><circle cx="330" cy="18" r="1"/><circle cx="258" cy="70" r="1"/><circle cx="70" cy="86" r=".9"/><circle cx="186" cy="16" r=".9"/>
-          </g>
-          <!-- sun -->
-          <g class="sun"><circle cx="262" cy="176" r="60" fill="url(#sunGlow)"/><circle cx="262" cy="176" r="24" fill="#f7d68e"/></g>
-          <!-- far hills, trees, cottage -->
-          <path d="M0 196 C50 176 96 180 140 190 C190 202 230 184 280 186 C318 188 342 196 360 200 V300 H0Z" fill="#b5bf9c"/>
-          <g fill="#7f8f6a"><circle cx="112" cy="182" r="9"/><circle cx="124" cy="185" r="7"/><circle cx="318" cy="182" r="8"/><circle cx="330" cy="185" r="6"/></g>
-          <g class="cottage">
-            <rect x="48" y="172" width="34" height="20" fill="#efe3cc"/>
-            <path d="M44 173 L65 157 L86 173Z" fill="#9c5b4f"/>
-            <rect x="74" y="158" width="5" height="10" fill="#8a4f44"/>
-            <rect x="53" y="178" width="7" height="7" fill="#8f7a64"/><rect x="70" y="178" width="7" height="7" fill="#8f7a64"/>
-            <g class="window-light"><circle cx="56.5" cy="181.5" r="9" fill="url(#glow)"/><circle cx="73.5" cy="181.5" r="9" fill="url(#glow)"/>
-              <rect x="53" y="178" width="7" height="7" fill="#f6d77d"/><rect x="70" y="178" width="7" height="7" fill="#f6d77d"/></g>
-          </g>
-          <!-- near hill -->
-          <path d="M0 236 C70 222 140 226 200 230 C270 234 320 226 360 230 V300 H0Z" fill="#94a37f"/>
-          <path d="M0 262 C90 250 200 256 360 250 V300 H0Z" fill="#87966f"/>
-          <!-- blanket -->
-          <path d="M108 246 L262 246 L286 276 L84 276Z" fill="url(#gingham)"/>
-          <path d="M84 276 L286 276" stroke="#b0646b" stroke-width="1.2" opacity=".6"/>
-          <!-- the pup -->
-          <g class="dog">
-            <path class="tail" d="M292 254 C302 250 308 242 306 236" fill="none" stroke="#6b3a26" stroke-width="5" stroke-linecap="round"/>
-            <ellipse cx="276" cy="257" rx="19" ry="9" fill="#6b3a26"/>
-            <ellipse cx="266" cy="261" rx="9" ry="5" fill="#f3ece0"/>
-            <circle cx="255" cy="250" r="8.5" fill="#6b3a26"/>
-            <path d="M255 244 L254 257" stroke="#f3ece0" stroke-width="2.6" stroke-linecap="round"/>
-            <ellipse cx="249" cy="254" rx="4.5" ry="3.4" fill="#f3ece0"/>
-            <circle cx="246" cy="253" r="1.3" fill="#2b1b14"/>
-            <path d="M258 243 C264 240 266 246 262 249" fill="#5a2f1f"/>
-            <ellipse cx="258" cy="266" rx="8" ry="3" fill="#f3ece0"/>
-          </g>
-          <!-- him -->
-          <g class="him">
-            <path d="M131 254 C128 232 126 214 136 205 C146 198 174 198 184 205 C194 214 192 232 189 254Z" fill="#4b5045"/>
-            <path d="M150 205 C155 209 165 209 170 205" stroke="#3c4038" stroke-width="1.5" fill="none"/>
-            <g class="him-head">
-              <rect x="154" y="186" width="12" height="16" rx="5" fill="#d9a88c"/>
-              <ellipse cx="143.8" cy="179" rx="3" ry="4.4" fill="#d9a88c"/><ellipse cx="176.2" cy="179" rx="3" ry="4.4" fill="#d9a88c"/>
-              <circle cx="160" cy="175" r="16.5" fill="#2f2420"/>
-              <path d="M146 184 C150 192 170 192 174 184" fill="#2f2420"/>
-            </g>
-          </g>
-          <!-- her -->
-          <g class="her">
-            <path d="M182 254 C179 234 178 218 187 211 C195 205 213 205 221 211 C230 218 229 234 226 254Z" fill="#d6a0a4"/>
-            <path d="M184 228 C196 231 212 231 224 228" stroke="#c48d92" stroke-width="1.2" fill="none" opacity=".7"/>
-            <g class="her-head">
-              <rect x="199" y="192" width="10" height="16" rx="4" fill="#ecc3aa"/>
-              <path d="M189 184 C186 206 188 228 196 241 C202 245 210 245 214 241 C221 227 222 205 219 184Z" fill="#8c5d40"/>
-              <circle cx="204" cy="181" r="15" fill="#8c5d40"/>
-              <path d="M196 170 C200 186 199 214 203 236" stroke="#a87652" stroke-width="1.6" fill="none" opacity=".7"/>
-              <path d="M209 170 C213 190 212 216 209 238" stroke="#a87652" stroke-width="1.2" fill="none" opacity=".5"/>
-            </g>
-          </g>
-          <!-- his arm around her -->
-          <path class="arm" d="M186 214 C196 226 210 230 224 224" fill="none" stroke="#4b5045" stroke-width="9" stroke-linecap="round"/>
-          <path class="hand" d="M222 225 C226 223 228 220 227 217" fill="none" stroke="#d9a88c" stroke-width="7" stroke-linecap="round"/>
-          <!-- the heart -->
-          <path class="love" d="M182 162 C175 157 171 153 171 148.6 171 145.6 173.3 143.4 176 143.4 177.7 143.4 179.2 144.3 180 145.7 180.8 144.3 182.3 143.4 184 143.4 186.7 143.4 189 145.6 189 148.6 189 153 185 157 182 162Z" fill="#c25f6b"/>
-          <!-- fireflies -->
-          <g class="flies" fill="#fff0a8">
-            <circle cx="70" cy="232" r="1.6"/><circle cx="118" cy="214" r="1.3"/><circle cx="310" cy="222" r="1.6"/><circle cx="340" cy="250" r="1.3"/><circle cx="30" cy="258" r="1.5"/><circle cx="236" cy="212" r="1.2"/>
-          </g>
-        </svg>
-        <span class="scene-replay">tap to watch again</span>
-      </button>
+      <div class="film" id="film" role="button" tabindex="0" aria-label="Pause or play the film">
+        <div class="film-bars" id="film-bars"></div>
+        <div class="film-track" id="film-track"></div>
+        <div class="film-grade"></div>
+        <div class="film-leak"></div>
+        <div class="film-grain"></div>
+        <div class="film-vignette"></div>
+        <div class="film-cap" id="film-cap"></div>
+        <div class="film-paused" id="film-paused" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
+      </div>
       <p class="scene-caption" id="scene-caption">Still my favorite place to be.</p>
       <p class="scene-sub" id="scene-sub"></p>
     </section>
@@ -345,7 +267,7 @@
     <button id="install-close" class="install-close" aria-label="Close">×</button>
   </div>
 
-  <script src="config.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -175,14 +175,77 @@
     setTimeout(() => (busy = false), reduceMotion ? 0 : 900);
   });
 
-  /* ---------- You & me: little animated scene ---------- */
+  /* ---------- Us: a little film of real photos ---------- */
   $("scene-sub").textContent = "you & me · " + (C.startLabel || "").replace(/^since\s*/i, "since ");
-  function playScene() {
-    const f = $("scene");
-    f.classList.remove("play"); void f.getBoundingClientRect(); f.classList.add("play");
-    $("us").classList.add("shown");
+  const film = $("film"), track = $("film-track"), cap = $("film-cap");
+  const drift = [["-1%","1%","1.5%","-1.5%"],["1%","0","-1.5%","1%"],["0","-1%","0","1.5%"],["1.5%","1%","-1%","-1%"]];
+  const shots = [{ title: true, t1: "a little film", t2: "about us", dur: 4200 }]
+    .concat((C.film || []).map((f) => ({ ...f, dur: 6200 })))
+    .concat([{ title: true, end: true, dur: 5200 }]);
+  shots.forEach((shot, i) => {
+    const el = document.createElement("div");
+    if (shot.title) {
+      el.className = "film-slide film-title";
+      el.innerHTML = '<div class="t1"></div><div class="t2"></div>';
+      el.querySelector(".t1").textContent = shot.end ? "still you." : shot.t1;
+      el.querySelector(".t2").textContent = shot.end ? "" : shot.t2;
+    } else {
+      el.className = "film-slide";
+      const img = new Image();
+      img.alt = shot.caption || "";
+      img.decoding = "async";
+      img.src = "photos/" + shot.file;
+      img.style.objectPosition = shot.focus || "50% 50%";
+      const d = drift[i % drift.length];
+      el.style.setProperty("--x0", d[0]); el.style.setProperty("--y0", d[1]);
+      el.style.setProperty("--x1", d[2]); el.style.setProperty("--y1", d[3]);
+      el.style.setProperty("--dur", (shot.dur + 1800) / 1000 + "s");
+      el.appendChild(img);
+    }
+    track.appendChild(el);
+    const bar = document.createElement("span");
+    bar.appendChild(document.createElement("i"));
+    $("film-bars").appendChild(bar);
+  });
+  const slides = Array.from(track.children), bars = Array.from($("film-bars").children).map((b) => b.firstChild);
+  let idx = -1, elapsed = 0, playing = false, last = 0, userPaused = false;
+  function show(i) {
+    idx = i;
+    slides.forEach((el, k) => {
+      const on = k === i;
+      if (on) { el.classList.remove("active"); void el.offsetWidth; }
+      el.classList.toggle("active", on);
+    });
+    bars.forEach((b, k) => (b.style.width = k < i ? "100%" : "0"));
+    const shot = shots[i];
+    if (shot.end) {
+      slides[i].querySelector(".t2").textContent = totalDays().toLocaleString() + " days · " + her;
+    }
+    cap.classList.add("hide");
+    if (!shot.title && shot.caption) setTimeout(() => { if (idx === i) { cap.textContent = shot.caption; cap.classList.remove("hide"); } }, 900);
   }
-  $("scene").addEventListener("click", playScene);
+  function loop(now) {
+    if (!playing) return;
+    elapsed += now - last; last = now;
+    const dur = shots[idx].dur;
+    bars[idx].style.width = Math.min(100, (elapsed / dur) * 100) + "%";
+    if (elapsed >= dur) { elapsed = 0; show((idx + 1) % shots.length); if (idx === 0) $("us").classList.add("shown"); }
+    requestAnimationFrame(loop);
+  }
+  function play() {
+    if (playing) return;
+    if (idx < 0) show(0);
+    playing = true; film.classList.remove("paused"); film.classList.add("started");
+    last = performance.now(); requestAnimationFrame(loop);
+  }
+  function pause() { playing = false; film.classList.add("paused"); }
+  film.addEventListener("click", () => { if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); } });
+  film.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); film.click(); } });
+  new IntersectionObserver((en) => {
+    if (en[0].isIntersecting) { if (!userPaused) play(); setTimeout(() => $("us").classList.add("shown"), 2500); }
+    else pause();
+  }, { threshold: 0.5 }).observe(film);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 
   /* ---------- Gallery: photos lift off the page when tapped ---------- */
   const photos = C.photos || [];
@@ -381,12 +444,10 @@
       const el = en.target;
       el.classList.add("in");
       if (el.classList.contains("hoop-wrap")) setTimeout(countUp, 500);
-      if (el.id === "scene") playScene();
       io.unobserve(el);
     }),
     { threshold: 0.18 }
   );
   $$(".reveal").forEach((el) => io.observe(el));
-  const sceneIO = new IntersectionObserver((en) => { if (en[0].isIntersecting) { playScene(); sceneIO.disconnect(); } }, { threshold: 0.55 });
-  sceneIO.observe($("scene"));
+
 })();
