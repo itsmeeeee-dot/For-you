@@ -93,10 +93,14 @@ const CONFIG = {
   // ---------------------------------------------------------------
   letterGreeting: "My love,",
   letter: [
-    "DRAFT — Brenton, replace this with your own words.",
-    "Ever since we started hanging out in May, my life has been sweeter — and not just because of all the milkshakes.",
-    "Going to Johnson City with you and your family reminded me how lucky I am to have you.",
-    "Thank you for being you. I love you more than any website could ever say.",
+    "I still remember seeing you on Instagram for the first time and thinking, “Dang, she looks good. I need to hit her up.” Little did I know that doing something as simple as reaching out to you would turn into one of the best things to ever happen to me. And now, here we are!",
+    "I knew from the moment you brought me birthday cake and a candle that I was falling in love with you. It might have seemed like such a small gesture to you, but it meant more to me than you probably realized. As beautiful as you were on Instagram, one of the first things I fell in love with was your heart and how much you cared about me.",
+    "I genuinely don’t know where I’d be without you. My life was a pretty big mess before you came along, and although I’m still a bit of a mess, you’ve helped me clean up more of it than you know. You’ve encouraged me to work on my anger, become more patient, grow closer to God, and become a better man. You’ve given me another reason to want to be better, not only for myself but for you and the future I hope we build together.",
+    "I love all the little things that make us, us. Our milkshake runs, the nights we spend talking in bed until we should’ve been asleep hours ago, and the mornings when we just lie there talking instead of getting up. I love laughing with you over the dumbest things, being silly together, and making memories out of the most ordinary days. Those are the moments I never want to take for granted.",
+    "As much as I love the memories we’ve already made, I’m even more excited about all the ones we haven’t made yet. I can’t wait to marry you, build us our forever home, start a family together, and see you become the mother of our children. I can’t wait for the holidays, the family traditions, the lazy Sunday mornings, and all the little moments that will make up our life together.",
+    "I know life won’t always be perfect, and neither will we, but I hope we never stop growing, learning, laughing, and loving each other.",
+    "If I could go back to the day I first saw you on Instagram, knowing everything I know now, I’d still reach out to you every single time.",
+    "I love you more than you’ll ever know, Lani.",
   ],
   letterClosing: "Forever yours,",
 };
