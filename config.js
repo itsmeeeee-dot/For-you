@@ -17,10 +17,10 @@ const CONFIG = {
 
   // The day you got together — format: YYYY-MM-DD
   // Used to count the days. You don't know the exact day, so it counts from May 1.
-  startDate: "2024-05-01",
+  startDate: "2025-05-01",
 
   // What she sees under "Our time together" (no exact day shown)
-  startLabel: "since May 2024",
+  startLabel: "since May 2025",
 
   // Small line under her name on the welcome screen
   welcomeSubtitle: "I made something just for you",
@@ -61,7 +61,7 @@ const CONFIG = {
       text: "“Dang, she looks good. I need to hit her up.” The best decision I ever made.",
     },
     {
-      date: "May 2024",
+      date: "May 2025",
       title: "Where it all started",
       text: "We started hanging out, and I haven’t wanted to stop since.",
     },
