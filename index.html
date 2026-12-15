@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For You ♥</title>
+  <meta name="theme-color" content="#fbeff1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Floating hearts layer -->
+  <div id="hearts" aria-hidden="true"></div>
+
+  <!-- ============ WELCOME ============ -->
+  <section id="welcome">
+    <div class="welcome-inner">
+      <p class="eyebrow">for</p>
+      <h1 id="her-name" class="script"></h1>
+      <p id="welcome-sub" class="subtitle"></p>
+      <button id="open-btn" class="open-btn" aria-label="Tap to open">
+        <span class="open-heart">♥</span>
+        <span class="open-label">tap to open</span>
+      </button>
+    </div>
+  </section>
+
+  <main id="content">
+
+    <!-- ============ DAYS TOGETHER ============ -->
+    <section class="section" id="counter">
+      <h2 class="script">Our time together</h2>
+      <p class="muted" id="since-line"></p>
+      <div class="big-number" id="days">0</div>
+      <p class="big-label">days of loving you</p>
+      <div class="ticker">
+        <div><span id="hours">0</span><small>hours</small></div>
+        <div><span id="minutes">0</span><small>minutes</small></div>
+        <div><span id="seconds">0</span><small>seconds</small></div>
+      </div>
+    </section>
+
+    <!-- ============ REASONS ============ -->
+    <section class="section" id="reasons">
+      <h2 class="script">Reasons I love you</h2>
+      <p class="muted">tap the heart</p>
+      <button id="reason-heart" class="reason-heart" aria-label="Show a reason">♥</button>
+      <div class="reason-card">
+        <p id="reason-text" class="reason-text">There are so many… tap to see one.</p>
+        <p id="reason-count" class="reason-count"></p>
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section class="section" id="story">
+      <h2 class="script">Our story</h2>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section" id="gallery-section">
+      <h2 class="script">Us</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <!-- ============ LETTER ============ -->
+    <section class="section" id="letter-section">
+      <h2 class="script">A letter for you</h2>
+      <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="env-flap"></div>
+        <div class="env-seal">♥</div>
+        <p class="env-hint">tap to open</p>
+      </div>
+      <article id="letter" class="letter" hidden>
+        <p id="letter-greeting" class="letter-greeting script"></p>
+        <div id="letter-body"></div>
+        <p id="letter-closing" class="letter-closing"></p>
+        <p id="letter-sign" class="letter-sign script"></p>
+      </article>
+    </section>
+
+    <footer class="footer">made with ♥, just for you</footer>
+  </main>
+
+  <!-- Photo viewer -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <figure>
+      <img id="lb-img" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
