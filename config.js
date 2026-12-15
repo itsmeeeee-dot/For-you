@@ -16,7 +16,11 @@ const CONFIG = {
   yourName: "Brenton",
 
   // The day you got together — format: YYYY-MM-DD
-  startDate: "2026-05-01",   // early May — change to the exact day if you find it,
+  // Used to count the days. You don't know the exact day, so it counts from May 1.
+  startDate: "2024-05-01",
+
+  // What she sees under "Our time together" (no exact day shown)
+  startLabel: "since May 2024",
 
   // Small line under her name on the welcome screen
   welcomeSubtitle: "I made something just for you",
@@ -58,7 +62,7 @@ const CONFIG = {
       emoji: "📱",
     },
     {
-      date: "May 2026",
+      date: "May 2024",
       title: "Where it all started",
       text: "We started hanging out — and I haven’t wanted to stop since.",
       emoji: "✨",

@@ -62,7 +62,7 @@
     const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec((s || "").trim());
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
   }
-  $("since-line").textContent =
+  $("since-line").textContent = C.startLabel ||
     "since " + start.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
   function tick() {
     const ms = Math.max(0, Date.now() - start.getTime());
