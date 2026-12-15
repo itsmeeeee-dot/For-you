@@ -125,6 +125,10 @@ const CONFIG = {
   // THE LETTER — write as much as you want.
   // Each item in the list becomes its own paragraph.
   // ---------------------------------------------------------------
+  // Our song: plays softly in the background once she taps the seal.
+  // youtubeId is the part after "v=" in a YouTube link. Leave it "" for no music.
+  song: { youtubeId: "d7FspsAHqfQ", volume: 22 },
+
   letterGreeting: "My love,",
   letter: [
     "I still remember seeing you on Instagram for the first time and thinking, “Dang, she looks good. I need to hit her up.” Little did I know that doing something as simple as reaching out to you would turn into one of the best things to ever happen to me. And now, here we are!",

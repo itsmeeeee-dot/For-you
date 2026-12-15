@@ -174,6 +174,7 @@
     nav.hidden = false;
     cur = 0;
     moving = false;
+    startSong();
     go(1);
     shower(12);
   });
@@ -370,6 +371,7 @@
     });
   }
   function theaterEnter() {
+    songVolume(0.6);
     buildSeats();
     layoutBeam();
     setTimeout(layoutBeam, 1300);
@@ -380,7 +382,7 @@
       started = true;
     }, reduceMotion ? 0 : 1100);
   }
-  function theaterLeave() { pause(); theater.classList.remove("on"); }
+  function theaterLeave() { pause(); theater.classList.remove("on"); songVolume(1); }
   window.addEventListener("resize", () => { if (theater.classList.contains("active")) { buildSeats(); layoutBeam(); } });
   screen.addEventListener("click", (e) => {
     if (!theater.classList.contains("on")) return;
@@ -426,6 +428,60 @@
   }
   $("env").addEventListener("click", openLetter);
   $("env").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); } });
+
+  /* ---------- Our song, softly in the background ---------- */
+  var song = C.song || {}, yt = null, ytReady = false, wantSong = false, userMuted = false, resumeSong = false;
+  const mbtn = $("music-btn"), ytWrap = $("yt-wrap");
+  if (!song.youtubeId) ytWrap.remove();
+  else {
+    window.onYouTubeIframeAPIReady = function () {
+      yt = new YT.Player("yt", {
+        width: 200, height: 200, videoId: song.youtubeId,
+        playerVars: { autoplay: 0, controls: 0, playsinline: 1, loop: 1, playlist: song.youtubeId, rel: 0, modestbranding: 1, disablekb: 1, fs: 0 },
+        events: {
+          onReady: function () { ytReady = true; songVolume(1); if (wantSong) startSong(); },
+          onStateChange: function () { updateMusic(); },
+        },
+      });
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    tag.onerror = function () { mbtn.remove(); ytWrap.remove(); };
+    document.head.appendChild(tag);
+  }
+  function songPlaying() { try { return ytReady && yt.getPlayerState() === 1; } catch (e) { return false; } }
+  function songVolume(k) { try { if (ytReady) yt.setVolume(Math.round((song.volume || 22) * k)); } catch (e) {} }
+  function updateMusic() {
+    const on = songPlaying();
+    mbtn.classList.toggle("on", on && !userMuted);
+    mbtn.classList.remove("ask");
+    mbtn.setAttribute("aria-label", on ? (userMuted ? "Turn our song back on" : "Mute our song") : "Play our song");
+    // while it isn't playing, a tap on the button lands on YouTube's own player, which iPhones always allow
+    ytWrap.classList.toggle("tap", !on && !mbtn.hidden);
+  }
+  function startSong() {
+    if (!song.youtubeId || !mbtn.isConnected) return;
+    wantSong = true;
+    mbtn.hidden = false;
+    if (!ytReady) return;
+    try { yt.unMute(); songVolume(theater.classList.contains("active") ? 0.6 : 1); yt.playVideo(); } catch (e) {}
+    setTimeout(function () {
+      updateMusic();
+      if (!songPlaying() && !userMuted) { mbtn.classList.add("ask"); setTimeout(() => mbtn.classList.remove("ask"), 7000); }
+    }, 2500);
+  }
+  mbtn.addEventListener("click", function () {
+    if (!songPlaying()) { userMuted = false; startSong(); return; }
+    userMuted = !userMuted;
+    try { userMuted ? yt.mute() : yt.unMute(); } catch (e) {}
+    updateMusic();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!ytReady) return;
+    if (document.hidden) { resumeSong = songPlaying(); try { yt.pauseVideo(); } catch (e) {} }
+    else if (resumeSong) { try { yt.playVideo(); } catch (e) {} setTimeout(updateMusic, 1500); }
+  });
 
   /* ---------- Install as an app ---------- */
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
