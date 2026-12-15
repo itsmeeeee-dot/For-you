@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>For You ♥</title>
   <meta name="theme-color" content="#fbeff1" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lani ♥" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -95,6 +101,17 @@
       <figcaption id="lb-cap"></figcaption>
     </figure>
     <button class="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <!-- "Add to Home Screen" helper -->
+  <div id="install" class="install" hidden>
+    <img src="icons/apple-touch-icon.png" alt="" class="install-icon" />
+    <div class="install-text">
+      <strong>Keep me on your phone ♥</strong>
+      <span id="install-steps"></span>
+    </div>
+    <button id="install-btn" class="install-btn" hidden>Add</button>
+    <button id="install-close" class="install-close" aria-label="Close">×</button>
   </div>
 
   <script src="config.js"></script>

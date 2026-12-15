@@ -225,3 +225,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Install helper ---------- */
+.install {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 25;
+  max-width: 520px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,250,246,.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-radius: 18px; padding: 12px 14px; box-shadow: 0 12px 40px rgba(184,90,117,.28);
+  font-family: var(--sans); font-size: .85rem; line-height: 1.35;
+  animation: rise .6s ease;
+}
+.install[hidden] { display: none; }
+.install-icon { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+.install-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.install-text strong { color: var(--rose-deep); font-weight: 600; }
+.install-text span { color: var(--ink); }
+.share-glyph { display: inline-block; width: 1em; height: 1.1em; vertical-align: -0.2em; }
+.install-btn { background: var(--rose-deep); color: #fff; border-radius: 999px; padding: 8px 16px; font-family: var(--sans); font-weight: 600; }
+.install-close { font-size: 1.5rem; color: var(--muted); padding: 0 4px; line-height: 1; }
+body.standalone #content { padding-top: env(safe-area-inset-top); }

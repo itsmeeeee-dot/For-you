@@ -207,6 +207,46 @@
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); }
   });
 
+  /* ---------- Install as an app ---------- */
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) document.body.classList.add("standalone");
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const inSafari = isIOS && !/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV|Snapchat/.test(ua);
+  let deferredPrompt = null;
+  const install = $("install");
+  const shareIcon = '<svg class="share-glyph" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14V2M6 6l4-4 4 4"/><path d="M6 9H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2"/></svg>';
+  function showInstall() {
+    if (standalone || localStorage.getItem("installDismissed")) return;
+    if (isIOS) {
+      $("install-steps").innerHTML = inSafari
+        ? "Tap " + shareIcon + " below, then <b>Add to Home Screen</b>."
+        : "Open this link in <b>Safari</b>, tap " + shareIcon + ", then <b>Add to Home Screen</b>.";
+    } else if (deferredPrompt) {
+      $("install-steps").textContent = "Add me to your home screen.";
+      $("install-btn").hidden = false;
+    } else {
+      $("install-steps").innerHTML = "Tap your browser’s <b>⋮</b> menu, then <b>Add to Home screen</b>.";
+    }
+    install.hidden = false;
+  }
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+  $("install-btn").addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    install.hidden = true;
+  });
+  $("install-close").addEventListener("click", () => {
+    install.hidden = true;
+    localStorage.setItem("installDismissed", "1");
+  });
+  $("open-btn").addEventListener("click", () => setTimeout(showInstall, 4000));
+
   /* ---------- Fade sections in on scroll ---------- */
   document.querySelectorAll(".section > h2, .section > p, .reason-card, .big-number, .ticker, .envelope")
     .forEach((el) => el.classList.add("reveal"));
