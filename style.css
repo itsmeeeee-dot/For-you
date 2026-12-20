@@ -426,6 +426,11 @@ svg.flourish { display: block; width: 170px; height: 20px; margin: 8px auto 0; c
   opacity: 0; transition: opacity 1.6s var(--ease) .6s; }
 #s-end .flourish { opacity: 0; transition: opacity 1.6s var(--ease) 1.2s; margin-top: 18px; }
 #s-end.active .end-line, #s-end.active .flourish { opacity: 1; }
+.end-top { min-height: 56vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.end-note { padding: 8px 6px 0; opacity: 0; transition: opacity 1.6s var(--ease) 1.8s; }
+#s-end.active .end-note { opacity: 1; }
+.end-note p { font-size: 1.22rem; line-height: 1.65; color: #2f241d; margin-bottom: 16px; }
+.end-note p:last-child { font-style: italic; text-align: center; margin-top: 8px; }
 
 /* ---------- Date ticket ---------- */
 .ticket-pill { position: relative; z-index: 6; margin-top: 12px; font-family: var(--caps); font-size: .72rem; letter-spacing: .22em; color: #3a2418;

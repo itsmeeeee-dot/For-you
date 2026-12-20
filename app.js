@@ -148,6 +148,10 @@
       });
     }
     if (C.ending && $("end-line")) $("end-line").textContent = C.ending;
+    if (C.endingNote && $("end-note")) {
+      C.endingNote.trim().split(/\n\s*\n/).forEach((t) => { const q = document.createElement("p"); q.textContent = t.trim(); $("end-note").appendChild(q); });
+      $("end-note").hidden = false;
+    }
     const all = $$(".scene");
     all.forEach((s, i) => {
       const nx = all[i + 1];

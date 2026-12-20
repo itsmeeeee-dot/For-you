@@ -80,4 +80,9 @@ We've built so much, and we've come such a long way. I don't want this to be our
   song: { youtubeId: "_LpnL-RLJrc", volume: 22 },
 
   ending: "Whatever you decide, I'm glad I got to make this for you.",
+  endingNote: `I'm thankful for the time I've had with you. I know it might not look like it right now, but you've taught me so much and helped me work on so much. I was a big ball of anger, and you helped me calm down. You opened my eyes to what I was really doing wrong, and you made me actually want to change.
+
+You make me want to be a better person. You make me want to be more involved in church, and to spend more time with my family instead of being so focused on money. You showed me what unconditional love really is.
+
+Thank you for that, Lani.`,
 });
