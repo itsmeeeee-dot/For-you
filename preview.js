@@ -14,11 +14,10 @@ Object.assign(CONFIG, {
   },
 
   littleThings: [
-    "[Inside joke or moment #1]",
-    "[Inside joke or moment #2]",
-    "[Inside joke or moment #3]",
-    "[Inside joke or moment #4]",
-    "[Inside joke or moment #5]",
+    "You, always trying to stick your finger up my butt.",
+    "When you get crackhead energy and the zoomies, just like Wakely.",
+    "When you cackle real loud.",
+    "Laying in bed at night, just talking and laughing.",
   ],
 
   thingsILike: [
