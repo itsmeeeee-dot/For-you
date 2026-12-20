@@ -306,9 +306,9 @@
   const theater = $("s-theater"), screen = $("screen"), proj = $("proj");
   const filmFocus = {};
   (C.film || []).forEach((f) => (filmFocus[f.file] = f.focus));
-  const photos = (C.photos || []).filter((p) => p && p.file);
+  const photos = (C.photos || []).concat(C.extraPhotos || []).filter((p) => p && p.file);
   const reel = [{ kind: "leader", dur: 3000 }, { kind: "card", t1: "a little film", t2: "starring " + her + (me ? " & " + me : ""), dur: 4200 }]
-    .concat(photos.map((p, n) => ({ kind: "photo", file: p.file, caption: p.caption || "", n: n + 1, dur: 5600 })))
+    .concat(photos.map((p, n) => ({ kind: "photo", file: p.file, focus: p.focus, caption: p.caption || "", n: n + 1, dur: 5600 })))
     .concat(C.filmPlaceholder ? [{ kind: "card", t1: "more of us", t2: C.filmPlaceholder, dur: 4000 }] : [])
     .concat([{ kind: "card", end: true, t1: "still you.", t2: "", dur: 6500 }]);
   const avg = {};
@@ -326,7 +326,7 @@
       img.alt = shot.caption;
       img.decoding = "async";
       img.src = "photos/" + shot.file;
-      img.style.objectPosition = filmFocus[shot.file] || "50% 42%";
+      img.style.objectPosition = shot.focus || filmFocus[shot.file] || "50% 42%";
       img.addEventListener("load", () => {
         if (img.naturalWidth > img.naturalHeight * 1.1) img.classList.add("wide");
         try { // average color, for the light the screen throws on the room

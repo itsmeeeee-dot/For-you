@@ -1,8 +1,16 @@
 // PREVIEW ONLY. Adds the new scenes with placeholders so you can see them before they go live.
 // Opens when the link ends in ?preview. Her normal link doesn't load this file.
 Object.assign(CONFIG, {
-  // a stand-in card in the film where your new photos will go
-  filmPlaceholder: "your new photos will play here",
+  // new photos for the film (no captions unless you give one)
+  extraPhotos: [
+    { file: "img_3231.jpg", focus: "50% 40%" },
+    { file: "img_0808.jpg", focus: "50% 55%" },
+    { file: "img_0722.jpg" },
+    { file: "img_3408.jpg", focus: "40% 55%" },
+    { file: "img_0109.jpg", focus: "50% 40%" },
+    { file: "img_0819.jpg", focus: "50% 28%" },
+    { file: "img_0209.jpg", focus: "50% 35%" },
+  ],
 
   dateTicket: {
     movie: "[Movie title]",
