@@ -28,10 +28,10 @@ Object.assign(CONFIG, {
   ],
 
   dateTicket: {
-    movie: "[Movie title]",
-    night: "[Night, e.g. Friday, January 9]",
-    time: "[Time]",
-    theater: "[Theater name]",
+    movie: "Focker In-Law",
+    night: "Tuesday, December 22",
+    time: "7:35 PM",
+    theater: "AMC Chattanooga 18 · seats H8 & H9",
     message: "I'm in 🍿",
     noWorries: "No worries at all, truly. There's no pressure either way.",
   },
