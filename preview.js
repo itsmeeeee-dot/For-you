@@ -29,21 +29,23 @@ Object.assign(CONFIG, {
     "[Something you like about her #5]",
   ],
 
-  whatIHeard: `lani,
+  whatIHeard: `Lani,
 
-i've been thinking a lot since everything blew up, and i want to say some things without it turning into an argument.
+You're right, and I'm not going to push back on any of it. I've slipped back into old habits. I go from calm to furious in a second, I turn cruel, and when we fight I've spoken to you in ways no one should ever be spoken to. You shouldn't have to ask me for respect at all, let alone over and over. That's my fault, not yours.
 
-you told me i don't do enough around the house. i didn't want to hear it, and i pushed back instead of actually listening. the truth is you were carrying more than you should have, and i let that happen. that's on me.
+I know "I'm sorry" isn't new to you, so I'm not asking you to just believe me this time. I'm asking for a chance to let what I do speak for me.
 
-the candle too. falling asleep with it lit and the door unlocked. i know how that looked, and i get why it scared you. i'm not going to make excuses for it.
+I'm going through a hard time mentally, and with me, depression doesn't look like sadness. It looks like anger. That doesn't excuse anything. You should never be the one it lands on, and I'm deeply sorry that you have been. When I'm wrong, I get defensive instead of owning it, and you end up hurting because of it. I see that now, and I hate it.
 
-so here's what i'm going to do, not just say:
-- the dishes and the trash are mine. i do them without you having to ask.
-- no candles when i'm smoking or about to lay down. ever.
-- before i go to sleep i check the doors and make sure everything's off.
-- when we're both upset, i'll stay and talk it out. if i need a minute, i'll say so and come back.
+I'm actually doing the work. Things with the VA fell through, so I'm looking for a therapist, for me, and for us too if you'd ever want that. I want to learn how to speak to you, even when I'm angry, without ever making you feel small or disrespected. That's what you deserve. I have so much respect for you, and knowing I've hurt you breaks my heart.
 
-i'm not writing this to pressure you or to get a certain answer. i just wanted you to know i heard you, and i'm working on it either way.`,
+Right now I'm living out of my car with everything I own packed inside, and it's a lot. None of that is your responsibility. I just want you to know where I am.
+
+You told me you don't want this for your future kids, and you're right. I never want my kids to watch me treat their mom like that, because I want their mom to be you. I want so badly to be your husband, to watch you become a mother, and to raise our kids side by side. I want us to make it through this so that someday we can tell them our story: that nothing is impossible, and that all we ever needed was each other, with Christ at the center.
+
+We've built so much, and we've come such a long way. I don't want this to be our last chapter. Let me show you with what I do, not just with words. I know this is your decision, and I'll respect whatever you choose. I'm just asking you not to give up on us yet.
+
+I love you.`,
 
   ending: "Whatever you decide, I'm glad I got to make this for you.",
 });
