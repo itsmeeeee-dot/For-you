@@ -19,6 +19,7 @@ Object.assign(CONFIG, {
     { file: "img_0567.jpg", focus: "45% 12%" },
     { file: "img_0803.jpg", focus: "40% 45%" },
     { file: "img_0720.jpg" },
+    { file: "img_0812.jpg", focus: "50% 45%" },
   ],
 
   dateTicket: {
