@@ -65,7 +65,7 @@ Object.assign(CONFIG, {
 
   whatIHeard: `You told me you've been feeling this way for a while, and that you've been begging me to stop. You've cried to me more than once these past two weeks, and I didn't change until now. You're right. That's on me, and I'm so sorry I let it get that far.
 
-You said that at some point I stopped trying, and that you could feel it. I'm not going to argue with that. You deserved someone who showed up for you every day, not only once things were falling apart.
+You said that at some point I stopped trying, and that you could feel it. I'm not going to argue with that. I know it doesn't always come out the way I mean it, but how it lands on you is what matters, not what I meant. Learning to catch it before it hurts you is exactly what I'm working on. You deserved someone who showed up for you every day, not only once things were falling apart.
 
 I also hear that you're not doing well, and that a lot of it comes from this. That matters to me more than anything else here. Whatever happens with us, I want you to be okay.
 
