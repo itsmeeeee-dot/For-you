@@ -63,9 +63,7 @@ Object.assign(CONFIG, {
     "How much you love your family.",
   ],
 
-  whatIHeard: `Lani,
-
-You're right, and I'm not going to push back on any of it. I've slipped back into old habits. I go from calm to furious in a second, I turn cruel, and when we fight I've spoken to you in ways no one should ever be spoken to. You shouldn't have to ask me for respect at all, let alone over and over. That's my fault, not yours.
+  whatIHeard: `You're right, and I'm not going to push back on any of it. I've slipped back into old habits. I go from calm to furious in a second, I turn cruel, and when we fight I've spoken to you in ways no one should ever be spoken to. You shouldn't have to ask me for respect at all, let alone over and over. That's my fault, not yours.
 
 I know "I'm sorry" isn't new to you, so I'm not asking you to just believe me this time. I'm asking for a chance to let what I do speak for me.
 
@@ -77,11 +75,8 @@ Life is a lot for me right now. None of that is your responsibility. I just want
 
 You told me you don't want this for your future kids, and you're right. I never want my kids to watch me treat their mom like that, because I want their mom to be you. I want so badly to be your husband, to watch you become a mother, and to raise our kids side by side. I want us to make it through this so that someday we can tell them our story: that nothing is impossible, and that all we ever needed was each other, with Christ at the center.
 
-We've built so much, and we've come such a long way. I don't want this to be our last chapter. Let me show you with what I do, not just with words. I know this is your decision, and I'll respect whatever you choose. I'm just asking you not to give up on us yet.
+We've built so much, and we've come such a long way. I don't want this to be our last chapter. Let me show you with what I do, not just with words. I know this is your decision, and I'll respect whatever you choose. I'm just asking you not to give up on us yet.`,
 
-I love you.`,
-
-  hideLetter: true,
   song: { youtubeId: "_LpnL-RLJrc", volume: 22 },
 
   ending: "Whatever you decide, I'm glad I got to make this for you.",
