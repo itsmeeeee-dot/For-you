@@ -455,7 +455,8 @@ svg.flourish { display: block; width: 170px; height: 20px; margin: 8px auto 0; c
 .tk-yes { background: var(--rose-deep); color: #fbf1e2; box-shadow: 0 4px 10px -4px rgba(90,20,30,.6); }
 .tk-no { border: 1px solid rgba(90,55,35,.45); color: #5a3a28; }
 .tk-reply { font-style: italic; font-size: 1.15rem; line-height: 1.5; margin-top: 16px; color: #3a2418; }
-.tk-reply[hidden], .tk-actions[hidden], .tk-where:empty { display: none; }
+.tk-note { font-style: italic; font-size: .98rem; line-height: 1.4; color: #5a3d2c; margin-top: 10px; }
+.tk-reply[hidden], .tk-actions[hidden], .tk-where:empty, .tk-note:empty { display: none; }
 .tk-close { margin-top: 20px; font-family: var(--caps); font-size: .72rem; letter-spacing: .22em; color: rgba(255,236,210,.85); padding: 8px; }
 
 /* ================= Install helper ================= */

@@ -33,7 +33,8 @@ Object.assign(CONFIG, {
     time: "7:35 PM",
     theater: "AMC Chattanooga 18 · seats H8 & H9",
     message: "I'm in 🍿",
-    noWorries: "No worries at all, truly. There's no pressure either way.",
+    note: "Rather not go with me? Take your dad instead. The tickets are yours either way.",
+    noWorries: "No worries at all, truly. There's no pressure either way. If you'd like to take your dad, just say so and I'll send you the tickets.",
   },
 
   littleThings: [
@@ -44,11 +45,22 @@ Object.assign(CONFIG, {
   ],
 
   thingsILike: [
-    "[Something you like about her #1]",
-    "[Something you like about her #2]",
-    "[Something you like about her #3]",
-    "[Something you like about her #4]",
-    "[Something you like about her #5]",
+    "Your one little dimple.",
+    "Your granny style.",
+    "That you're perfectly happy staying home.",
+    "How independent you are.",
+    "Your laugh.",
+    "Your smile.",
+    "Your eyes.",
+    "The way you lick my teeth.",
+    "Your feet.",
+    "Your zoomies.",
+    "How you're always trying to stick a finger up my butt.",
+    "How much you love me.",
+    "Your skin on my skin.",
+    "The way you look.",
+    "The way you smell.",
+    "How much you love your family.",
   ],
 
   whatIHeard: `Lani,
@@ -57,9 +69,9 @@ You're right, and I'm not going to push back on any of it. I've slipped back int
 
 I know "I'm sorry" isn't new to you, so I'm not asking you to just believe me this time. I'm asking for a chance to let what I do speak for me.
 
-I've been going through a hard time, and when I'm struggling, it doesn't come out as sadness. It comes out as anger. That doesn't excuse anything. You should never be the one it lands on, and I'm deeply sorry that you have been. When I'm wrong, I get defensive instead of owning it, and you end up hurting because of it. I see that now, and I hate it.
+I've been going through a hard time, and when I'm struggling, it doesn't come out as sadness. It comes out as anger. That doesn't excuse anything. You should never be the one it lands on, and I'm deeply sorry that you have been. When I'm wrong, I get defensive instead of owning it, and you end up hurting because of it. I see it. And I promise I'll do something about it, because I've seen it.
 
-I'm actually doing the work. I'm looking for someone to help me work through it, for me, and for us too if you'd ever want that. I want to learn how to speak to you, even when I'm angry, without ever making you feel small or disrespected. That's what you deserve. I have so much respect for you, and knowing I've hurt you breaks my heart.
+I've already been doing the work. I've been getting help to work through it, for me, and for us too if you'd ever want that. I want to learn how to speak to you, even when I'm angry, without ever making you feel small or disrespected. That's what you deserve. I have so much respect for you, and knowing I've hurt you breaks my heart.
 
 Life is a lot for me right now. None of that is your responsibility. I just want you to know where I am.
 
@@ -68,6 +80,9 @@ You told me you don't want this for your future kids, and you're right. I never 
 We've built so much, and we've come such a long way. I don't want this to be our last chapter. Let me show you with what I do, not just with words. I know this is your decision, and I'll respect whatever you choose. I'm just asking you not to give up on us yet.
 
 I love you.`,
+
+  hideLetter: true,
+  song: { youtubeId: "_LpnL-RLJrc", volume: 22 },
 
   ending: "Whatever you decide, I'm glad I got to make this for you.",
 });

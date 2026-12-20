@@ -105,6 +105,8 @@
     const v = C[s.dataset.needs];
     if (!v || (Array.isArray(v) && !v.filter(Boolean).length)) s.parentNode.removeChild(s);
   });
+  // the envelope letter can be left out of the flow without touching its words
+  if (C.hideLetter && $("s-letter")) { const L = $("s-letter"); L.classList.remove("scene"); L.style.display = "none"; }
   (function fillPages() {
     const tilts = [-1.2, 0.9, -0.5, 1.3, -0.9, 0.6];
     (C.littleThings || []).filter(Boolean).forEach((item, i) => {
@@ -489,6 +491,7 @@
     $("tk-movie").textContent = T.movie || "";
     $("tk-when").textContent = [T.night, T.time].filter(Boolean).join(" · ");
     $("tk-where").textContent = T.theater || "";
+    $("tk-note").textContent = T.note || "";
     $("ticket-pill").addEventListener("click", openTicket);
     $("tk-close").addEventListener("click", closeTicket);
     $("tk-yes").addEventListener("click", function () {
