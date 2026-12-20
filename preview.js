@@ -63,19 +63,19 @@ Object.assign(CONFIG, {
     "How much you love your family.",
   ],
 
-  whatIHeard: `You're right, and I'm not going to push back on any of it. I've slipped back into old habits. I go from calm to furious in a second, I turn cruel, and when we fight I've spoken to you in ways no one should ever be spoken to. You shouldn't have to ask me for respect at all, let alone over and over. That's my fault, not yours.
+  whatIHeard: `You told me you've been feeling this way for a while, and that you've been begging me to stop. You've cried to me more than once these past two weeks, and I didn't change until now. You're right. That's on me, and I'm so sorry I let it get that far.
 
-I know "I'm sorry" isn't new to you, so I'm not asking you to just believe me this time. I'm asking for a chance to let what I do speak for me.
+You said that at some point I stopped trying, and that you could feel it. I'm not going to argue with that. You deserved someone who showed up for you every day, not only once things were falling apart.
 
-I've been going through a hard time, and when I'm struggling, it doesn't come out as sadness. It comes out as anger. That doesn't excuse anything. You should never be the one it lands on, and I'm deeply sorry that you have been. When I'm wrong, I get defensive instead of owning it, and you end up hurting because of it. I see it. And I promise I'll do something about it, because I've seen it.
+I also hear that you're not doing well, and that a lot of it comes from this. That matters to me more than anything else here. Whatever happens with us, I want you to be okay.
 
-I've already been doing the work. I've been getting help to work through it, for me, and for us too if you'd ever want that. I want to learn how to speak to you, even when I'm angry, without ever making you feel small or disrespected. That's what you deserve. I have so much respect for you, and knowing I've hurt you breaks my heart.
+You said it's been two years and it feels worse than it ever has, and that neither of us can be happy when we're at each other's throats every week. I know. I don't want that for you, or for me.
 
-Life is a lot for me right now. None of that is your responsibility. I just want you to know where I am.
+I know words don't fix this. I've already been doing the work, and I'm going to keep doing it whether or not you're there to see it. But if any part of you is willing, I'm asking for one more chance to show you, slowly, at whatever pace feels safe for you. Not a promise from you. Just room for me to prove it.
 
-You told me you don't want this for your future kids, and you're right. I never want my kids to watch me treat their mom like that, because I want their mom to be you. I want so badly to be your husband, to watch you become a mother, and to raise our kids side by side. I want us to make it through this so that someday we can tell them our story: that nothing is impossible, and that all we ever needed was each other, with Christ at the center.
+And if the answer is no, I'll respect that. You said maybe later down the road, once we've both had time to reflect and grow. If that's where this has to be, I'll still be working on myself, because you were right.
 
-We've built so much, and we've come such a long way. I don't want this to be our last chapter. Let me show you with what I do, not just with words. I know this is your decision, and I'll respect whatever you choose. I'm just asking you not to give up on us yet.`,
+I want better for both of us too.`,
 
   song: { youtubeId: "_LpnL-RLJrc", volume: 22 },
 
