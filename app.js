@@ -100,6 +100,60 @@
   }
 
   /* ================= Scene manager ================= */
+  /* ---------- New pages: each appears only once its words are filled in ---------- */
+  $$(".scene[data-needs]").forEach((s) => {
+    const v = C[s.dataset.needs];
+    if (!v || (Array.isArray(v) && !v.filter(Boolean).length)) s.parentNode.removeChild(s);
+  });
+  (function fillPages() {
+    const tilts = [-1.2, 0.9, -0.5, 1.3, -0.9, 0.6];
+    (C.littleThings || []).filter(Boolean).forEach((item, i) => {
+      const slip = document.createElement("div");
+      slip.className = "slip";
+      slip.style.setProperty("--i", i);
+      slip.style.setProperty("--tilt", tilts[i % tilts.length] + "deg");
+      const p = document.createElement("p");
+      p.textContent = typeof item === "string" ? item : item.text;
+      slip.appendChild(p);
+      if (item.note) { const n = document.createElement("p"); n.className = "note"; n.textContent = item.note; slip.appendChild(n); }
+      if ($("slips")) $("slips").appendChild(slip);
+    });
+    const flowers = ["rose", "forget", "bud", "sprig"];
+    (C.thingsILike || []).filter(Boolean).forEach((text, i) => {
+      const row = document.createElement("div");
+      row.className = "press";
+      row.style.setProperty("--i", i);
+      row.innerHTML = `<svg viewBox="0 0 40 40"><use href="#${flowers[i % flowers.length]}"/></svg><p></p>`;
+      row.querySelector("p").textContent = text;
+      if ($("pressed")) $("pressed").appendChild(row);
+    });
+    if (C.whatIHeard && $("heard-body")) { // the note, exactly as written: blank lines make paragraphs, "- " lines make a list
+      C.whatIHeard.trim().split(/\n\s*\n/).forEach((block) => {
+        let para = null, list = null;
+        block.split("\n").forEach((line) => {
+          if (/^\s*-\s+/.test(line)) {
+            para = null;
+            if (!list) { list = document.createElement("ul"); $("heard-body").appendChild(list); }
+            const li = document.createElement("li");
+            li.textContent = line.replace(/^\s*-\s+/, "");
+            list.appendChild(li);
+          } else {
+            list = null;
+            if (!para) { para = document.createElement("p"); $("heard-body").appendChild(para); para.textContent = line; }
+            else para.textContent += " " + line;
+          }
+        });
+      });
+    }
+    if (C.ending && $("end-line")) $("end-line").textContent = C.ending;
+    const all = $$(".scene");
+    all.forEach((s, i) => {
+      const nx = all[i + 1];
+      if (s.id === "s-letter") s.dataset.next = nx ? "last page" : "";
+      else if (nx && nx.id === "s-letter") s.dataset.next = "one last thing";
+    });
+  })();
+
   const scenes = $$(".scene");
   const nav = $("scene-nav");
   let cur = 0, moving = false, opened = false;
@@ -116,6 +170,7 @@
     nav.classList.toggle("hide-next", !s.dataset.next || cur === scenes.length - 1);
     $("nav-back").style.visibility = cur <= 1 ? "hidden" : "visible";
     dots.forEach((d, k) => d.classList.toggle("on", k === cur - 1));
+    nav.classList.toggle("on-light", /\b(plain|linen)\b/.test(s.className));
   }
   function go(i) {
     if (!opened || moving || i < 1 || i >= scenes.length || i === cur) return;
@@ -134,23 +189,30 @@
   $("nav-next").addEventListener("click", () => go(cur + 1));
   $("nav-back").addEventListener("click", () => go(cur - 1));
   const reading = () => !$("reading").hidden;
+  const scrollerOf = (el) => (el && el.closest ? el.closest(".scroll-y, .reading-scroll") : null);
+  const blocked = (el) => el && el.closest && el.closest(".ticket-layer");
+  let swipeOk = null; // inside a scrolling page, only change scenes from its very top or bottom
   // swipe up / down to change scenes
   let ty = null, tx = null, tStart = 0;
   document.addEventListener("touchstart", (e) => {
     if (e.touches.length !== 1) { ty = null; return; }
     ty = e.touches[0].clientY; tx = e.touches[0].clientX; tStart = Date.now();
+    const sc = scrollerOf(e.target);
+    swipeOk = blocked(e.target) ? { up: false, down: false }
+      : sc ? { down: sc.scrollTop <= 1, up: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 } : { up: true, down: true };
   }, { passive: true });
   document.addEventListener("touchend", (e) => {
     if (ty === null || reading()) { ty = null; return; }
     const dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx;
     ty = null;
     if (Math.abs(dy) < 60 || Math.abs(dy) < Math.abs(dx) * 1.3 || Date.now() - tStart > 900) return;
+    if (dy < 0 ? !swipeOk.up : !swipeOk.down) return;
     go(cur + (dy < 0 ? 1 : -1));
   }, { passive: true });
-  document.addEventListener("touchmove", (e) => { if (!reading()) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", (e) => { if (!reading() && !scrollerOf(e.target)) e.preventDefault(); }, { passive: false });
   let wheelLock = 0;
   window.addEventListener("wheel", (e) => {
-    if (reading() || Math.abs(e.deltaY) < 25 || Date.now() < wheelLock) return;
+    if (reading() || scrollerOf(e.target) || blocked(e.target) || Math.abs(e.deltaY) < 25 || Date.now() < wheelLock) return;
     wheelLock = Date.now() + 1200;
     go(cur + (e.deltaY > 0 ? 1 : -1));
   }, { passive: true });
@@ -247,6 +309,7 @@
   const photos = (C.photos || []).filter((p) => p && p.file);
   const reel = [{ kind: "leader", dur: 3000 }, { kind: "card", t1: "a little film", t2: "starring " + her + (me ? " & " + me : ""), dur: 4200 }]
     .concat(photos.map((p, n) => ({ kind: "photo", file: p.file, caption: p.caption || "", n: n + 1, dur: 5600 })))
+    .concat(C.filmPlaceholder ? [{ kind: "card", t1: "more of us", t2: C.filmPlaceholder, dur: 4000 }] : [])
     .concat([{ kind: "card", end: true, t1: "still you.", t2: "", dur: 6500 }]);
   const avg = {};
   reel.forEach((shot) => {
@@ -289,7 +352,7 @@
       if (k === fi) { s.el.classList.remove("on"); void s.el.offsetWidth; }
       s.el.classList.toggle("on", k === fi);
     });
-    if (shot.end) shot.el.querySelector(".t2").textContent = totalDays().toLocaleString() + " days · and counting";
+    if (shot.end) { shot.el.querySelector(".t2").textContent = totalDays().toLocaleString() + " days · and counting"; ticketAfterFilm(); }
     const sub = $("subtitle");
     sub.classList.remove("on");
     if (shot.caption) setTimeout(() => { if (fi === reel.indexOf(shot)) { sub.textContent = shot.caption; sub.classList.add("on"); } }, 1000);
@@ -378,6 +441,7 @@
     setTimeout(() => {
       if (!theater.classList.contains("active")) return;
       theater.classList.add("on");
+      if (C.dateTicket) $("ticket-pill").hidden = false;
       if (!userPaused) setTimeout(play, started ? 200 : 900);
       started = true;
     }, reduceMotion ? 0 : 1100);
@@ -394,6 +458,52 @@
   });
   screen.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playing ? pause() : play(); } });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); else if (theater.classList.contains("on") && !userPaused) play(); });
+
+  /* ---------- A ticket for a real date ---------- */
+  const T = C.dateTicket;
+  let ticketSeen = false, filmWasPlaying = false;
+  function openTicket() {
+    if (!T) return;
+    ticketSeen = true;
+    filmWasPlaying = playing;
+    pause();
+    const layer = $("ticket-layer");
+    layer.hidden = false;
+    theater.classList.add("ticket-open");
+    void layer.offsetWidth;
+    layer.classList.add("on");
+  }
+  function closeTicket() {
+    const layer = $("ticket-layer");
+    layer.classList.remove("on");
+    theater.classList.remove("ticket-open");
+    setTimeout(() => { layer.hidden = true; }, reduceMotion ? 0 : 600);
+    if (filmWasPlaying && theater.classList.contains("on")) play();
+  }
+  function ticketAfterFilm() { // the first time the film reaches the end, the ticket slides up once
+    if (!T || ticketSeen) return;
+    const at = fi;
+    setTimeout(() => { if (fi === at && theater.classList.contains("on") && !ticketSeen) openTicket(); }, reduceMotion ? 0 : 3800);
+  }
+  if (T) {
+    $("tk-movie").textContent = T.movie || "";
+    $("tk-when").textContent = [T.night, T.time].filter(Boolean).join(" · ");
+    $("tk-where").textContent = T.theater || "";
+    $("ticket-pill").addEventListener("click", openTicket);
+    $("tk-close").addEventListener("click", closeTicket);
+    $("tk-yes").addEventListener("click", function () {
+      // opens her Messages app with the words filled in; she picks who it goes to and taps send herself
+      const body = encodeURIComponent(T.message || "I'm in 🍿");
+      const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+      this.href = (apple ? "sms:&body=" : "sms:?body=") + body;
+    });
+    $("tk-no").addEventListener("click", () => {
+      $("tk-actions").hidden = true;
+      const r = $("tk-reply");
+      r.textContent = T.noWorries || "No worries at all, truly. There's no pressure either way.";
+      r.hidden = false;
+    });
+  }
 
   /* ================= Scene 4: the letter ================= */
   $("letter-greeting").textContent = C.letterGreeting || "";
