@@ -15,7 +15,7 @@
   --glow: 255, 236, 205;
   --vh: 1dvh;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
 html, body { height: 100%; }
 body {
   font-family: var(--serif); color: var(--ink); background: #120c09;

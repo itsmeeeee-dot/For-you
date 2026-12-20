@@ -99,6 +99,16 @@
     for (let i = 0; i < n; i++) setTimeout(petal, i * 240 + Math.random() * 200);
   }
 
+  /* ---------- No zooming: it's an app, not a web page ---------- */
+  ["gesturestart", "gesturechange", "gestureend"].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
+  let lastTouchEnd = 0;
+  document.addEventListener("touchend", (e) => {
+    const now = Date.now();
+    if (now - lastTouchEnd < 320 && !e.target.closest("a, button, [role=button], #env, .seal, #screen, #reason-heart")) e.preventDefault();
+    lastTouchEnd = now;
+  }, { passive: false });
+  document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
   /* ================= Scene manager ================= */
   /* ---------- New pages: each appears only once its words are filled in ---------- */
   $$(".scene[data-needs]").forEach((s) => {
