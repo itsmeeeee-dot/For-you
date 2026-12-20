@@ -35,11 +35,11 @@ You're right, and I'm not going to push back on any of it. I've slipped back int
 
 I know "I'm sorry" isn't new to you, so I'm not asking you to just believe me this time. I'm asking for a chance to let what I do speak for me.
 
-I'm going through a hard time mentally, and with me, depression doesn't look like sadness. It looks like anger. That doesn't excuse anything. You should never be the one it lands on, and I'm deeply sorry that you have been. When I'm wrong, I get defensive instead of owning it, and you end up hurting because of it. I see that now, and I hate it.
+I've been going through a hard time, and when I'm struggling, it doesn't come out as sadness. It comes out as anger. That doesn't excuse anything. You should never be the one it lands on, and I'm deeply sorry that you have been. When I'm wrong, I get defensive instead of owning it, and you end up hurting because of it. I see that now, and I hate it.
 
-I'm actually doing the work. Things with the VA fell through, so I'm looking for a therapist, for me, and for us too if you'd ever want that. I want to learn how to speak to you, even when I'm angry, without ever making you feel small or disrespected. That's what you deserve. I have so much respect for you, and knowing I've hurt you breaks my heart.
+I'm actually doing the work. I'm looking for someone to help me work through it, for me, and for us too if you'd ever want that. I want to learn how to speak to you, even when I'm angry, without ever making you feel small or disrespected. That's what you deserve. I have so much respect for you, and knowing I've hurt you breaks my heart.
 
-Right now I'm living out of my car with everything I own packed inside, and it's a lot. None of that is your responsibility. I just want you to know where I am.
+Life is a lot for me right now. None of that is your responsibility. I just want you to know where I am.
 
 You told me you don't want this for your future kids, and you're right. I never want my kids to watch me treat their mom like that, because I want their mom to be you. I want so badly to be your husband, to watch you become a mother, and to raise our kids side by side. I want us to make it through this so that someday we can tell them our story: that nothing is impossible, and that all we ever needed was each other, with Christ at the center.
 
