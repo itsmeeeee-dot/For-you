@@ -1,6 +1,6 @@
 // Lets the app open without internet. Always tries the network first,
 // so changes you make on GitHub show up the next time she opens it online.
-const CACHE = "lani-v18";
+const CACHE = "lani-v19";
 const CORE = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/apple-touch-icon.png"];
 
