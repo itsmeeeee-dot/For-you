@@ -242,8 +242,10 @@
   $("open-btn").addEventListener("click", async () => {
     if (opened) return;
     opened = true;
+    startSong(); // right on the tap, while the phone still counts it as her tapping "play"
     $("open-btn").classList.add("cracked");
-    document.querySelector("#s-cover .hint").style.opacity = "0";
+    const hint = document.querySelector("#s-cover .hint");
+    hint.style.transition = "opacity .5s"; hint.style.opacity = "0";
     await wait(600);
     $("book").classList.add("opening");
     await wait(2300);
@@ -252,7 +254,6 @@
     nav.hidden = false;
     cur = 0;
     moving = false;
-    startSong();
     go(1);
     shower(12);
   });

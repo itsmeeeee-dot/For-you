@@ -101,10 +101,11 @@ svg.flourish { display: block; width: 170px; height: 20px; margin: 8px auto 0; c
 .book {
   position: relative; width: min(76vw, calc(var(--vh) * 44)); aspect-ratio: .72;
   transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
-  transform: rotateX(14deg) rotateZ(-3deg); transition: transform 1.6s var(--ease-io);
+  transform: rotateX(14deg) rotateZ(-3deg); transition: transform 1.6s var(--ease-io), opacity .9s ease;
+  will-change: transform;
 }
 .book.opening { transform: rotateX(0) rotateZ(0) translateX(18%); }
-.book.zoom { transform: translateX(18%) translateZ(500px); transition-duration: 1.4s; }
+.book.zoom { transform: translateX(18%) scale(1.06); opacity: 0; transition-duration: 1.2s, .9s; }
 .book-block {
   position: absolute; inset: 0; border-radius: 3px 6px 6px 3px; background: #e9dfca;
   box-shadow: 1px 1px 0 #d2c4a7, 2px 2px 0 #efe6d3, 3px 3px 0 #d2c4a7, 4px 4px 0 #efe6d3, 5px 5px 0 #cdbfa2, 6px 6px 0 #e9dfca, 7px 7px 0 #6c7a5d, 8px 8px 0 #5d6a50,
@@ -116,8 +117,9 @@ svg.flourish { display: block; width: 170px; height: 20px; margin: 8px auto 0; c
   background-color: #f4ecdc; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .22  0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(90deg, rgba(120,90,60,.22), transparent 12%);
 }
 .bp-line { font-family: var(--script); color: var(--rose-deep); font-size: clamp(1.8rem, 8vw, 2.3rem); line-height: 1.25; }
-.cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 2s var(--ease-io); }
-.book.opening .cover { transform: rotateY(-170deg); }
+.cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 2s var(--ease-io);
+  transform: translateZ(1px); will-change: transform; }
+.book.opening .cover { transform: translateZ(1px) rotateY(-170deg); }
 .cover-face, .cover-inside { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px 6px 6px 3px; }
 .cloth {
   background-color: #6f7f5f;
