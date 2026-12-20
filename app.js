@@ -95,7 +95,7 @@
     p.addEventListener("animationend", (e) => { if (e.target === p) p.remove(); });
   }
   function shower(n) {
-    if (reduceMotion) return;
+    if (reduceMotion || !C.petals) return;
     for (let i = 0; i < n; i++) setTimeout(petal, i * 240 + Math.random() * 200);
   }
 
@@ -354,16 +354,20 @@
     fi = (i + reel.length) % reel.length;
     elapsed = 0;
     const shot = reel[fi];
-    reel.forEach((s, k) => {
-      if (k === fi) { s.el.classList.remove("on"); void s.el.offsetWidth; }
-      s.el.classList.toggle("on", k === fi);
-    });
+    const prevEl = reel.find((s) => s.el.classList.contains("on"));
+    reel.forEach((s) => s.el.classList.remove("under"));
+    if (prevEl && prevEl !== shot) { prevEl.el.classList.remove("on"); prevEl.el.classList.add("under"); }
+    shot.el.classList.remove("on"); void shot.el.offsetWidth; shot.el.classList.add("on");
+    clearTimeout(showFrame.t);
+    showFrame.t = setTimeout(() => reel.forEach((s) => { if (s !== shot) s.el.classList.remove("under"); }), 1300);
     if (shot.end) { shot.el.querySelector(".t2").textContent = totalDays().toLocaleString() + " days · and counting"; ticketAfterFilm(); }
     const sub = $("subtitle");
     sub.classList.remove("on");
     if (shot.caption) setTimeout(() => { if (fi === reel.indexOf(shot)) { sub.textContent = shot.caption; sub.classList.add("on"); } }, 1000);
     $("reel-count").textContent = shot.kind === "photo" ? "reel " + shot.n + " of " + photos.length : "";
-    $("screen-spill").style.backgroundImage = shot.kind === "photo" ? `url("photos/${shot.file}")` : "none";
+    const sp = [$("screen-spill"), $("screen-spill-2")], nxt = sp[showFrame.sp = (showFrame.sp ? 0 : 1)];
+    nxt.style.backgroundImage = shot.kind === "photo" ? `url("photos/${shot.file}")` : "none";
+    nxt.classList.add("lit"); sp[showFrame.sp ? 0 : 1].classList.remove("lit");
     theater.style.setProperty("--glow", (shot.kind === "photo" && avg[shot.file]) || "255, 236, 205");
   }
   function loop(now) {
@@ -398,9 +402,10 @@
     const lx = p.l + p.w * (102 / 200), ly = p.t + p.h * (85 / 170);
     const pct = (x, y) => (x / theater.offsetWidth * 100).toFixed(2) + "% " + (y / theater.offsetHeight * 100).toFixed(2) + "%";
     $("beam").style.clipPath = `polygon(${pct(lx - 5, ly)}, ${pct(s.l, s.b)}, ${pct(s.l, s.t)}, ${pct(s.r, s.t)}, ${pct(s.r, s.b)}, ${pct(lx + 5, ly)})`;
-    const spill = $("screen-spill");
-    spill.style.left = s.l - s.w * 0.45 + "px"; spill.style.top = s.t - s.h * 0.25 + "px";
-    spill.style.width = s.w * 1.9 + "px"; spill.style.height = s.h * 1.5 + "px";
+    [$("screen-spill"), $("screen-spill-2")].forEach((spill) => {
+      spill.style.left = s.l - s.w * 0.45 + "px"; spill.style.top = s.t - s.h * 0.25 + "px";
+      spill.style.width = s.w * 1.9 + "px"; spill.style.height = s.h * 1.5 + "px";
+    });
   }
   function buildSeats() {
     const box = $("seats");
@@ -588,6 +593,13 @@
       if (!songPlaying() && !userMuted) { mbtn.classList.add("ask"); setTimeout(() => mbtn.classList.remove("ask"), 7000); }
     }, 2500);
   }
+  function retrySong(e) {
+    if (!wantSong || userMuted || !ytReady || songPlaying()) return;
+    if (e && mbtn.contains(e.target)) return;
+    try { yt.unMute(); songVolume(theater.classList.contains("active") ? 0.6 : 1); yt.playVideo(); } catch (err) {}
+    setTimeout(updateMusic, 1200);
+  }
+  ["touchend", "click", "keydown"].forEach((ev) => document.addEventListener(ev, retrySong, { passive: true, capture: true }));
   mbtn.addEventListener("click", function () {
     if (!songPlaying()) { userMuted = false; startSong(); return; }
     userMuted = !userMuted;

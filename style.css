@@ -22,6 +22,7 @@ body {
   font-size: 19px; line-height: 1.6; overflow: hidden;
   -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
   overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
 }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 svg.flourish { display: block; width: 170px; height: 20px; margin: 8px auto 0; color: var(--rose); opacity: .8; }
@@ -238,8 +239,9 @@ svg.flourish { display: block; width: 170px; height: 20px; margin: 8px auto 0; c
 }
 .theater.on .screen { background: #ece7dc; box-shadow: 0 0 70px rgba(var(--glow), .28), 0 0 18px rgba(var(--glow), .3); }
 .proj { position: absolute; inset: 0; }
-.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease-in-out; }
-.frame.on { opacity: 1; }
+.frame { position: absolute; inset: 0; opacity: 0; z-index: 0; transition: opacity 1.1s ease-in-out; }
+.frame.on { opacity: 1; z-index: 2; }
+.frame.under { opacity: 1; z-index: 1; transition: none; }
 .frame img { width: 100%; height: 100%; display: block; object-fit: cover; filter: sepia(.12) contrast(1.04) saturate(.95) brightness(1.04); }
 .frame img.wide { object-fit: contain; background: #0c0a09; }
 .frame.leader { background: radial-gradient(circle, #b9b3a8, #6f6a62 70%); display: grid; place-items: center; }
@@ -261,8 +263,8 @@ svg.flourish { display: block; width: 170px; height: 20px; margin: 8px auto 0; c
 .paused-ico { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; display: grid; place-items: center; color: #fbf7ee; background: rgba(20,14,10,.45); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .paused-ico svg { width: 24px; height: 24px; margin-left: 3px; }
 .theater.paused .paused-ico { opacity: 1; }
-.screen-spill { position: absolute; z-index: 1; border-radius: 50%; background-size: cover; background-position: center; filter: blur(50px) saturate(1.3); opacity: 0; transition: opacity 1.5s, background-image 1s; pointer-events: none; }
-.theater.on .screen-spill { opacity: .5; }
+.screen-spill { position: absolute; z-index: 1; border-radius: 50%; background-size: cover; background-position: center; filter: blur(50px) saturate(1.3); opacity: 0; transition: opacity 1.2s ease-in-out; pointer-events: none; }
+.theater.on .screen-spill.lit { opacity: .5; }
 .beam-blur { position: absolute; inset: 0; z-index: 2; filter: blur(9px); mix-blend-mode: screen; pointer-events: none; opacity: 0; transition: opacity 1.4s; }
 .theater.on .beam-blur { opacity: 1; }
 .beam { position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,244,222,.55), rgba(255,240,215,.16) 45%, rgba(255,238,210,.06)); }
